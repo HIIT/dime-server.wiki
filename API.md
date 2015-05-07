@@ -40,6 +40,8 @@ To upload a data item from a logger to be stored in the DiMe server for the auth
 
 **Authentication:** required
 
+**Returns:** the uploaded JSON object as it was inserted (possibly some fields may be modified or added in the server)
+
 The `<DATA_TYPE>` in the endpoint gives the data type of the JSON object being uploaded.
 
 Python example:
