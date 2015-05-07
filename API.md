@@ -22,11 +22,13 @@ A way to "ping" the dime-server to see if it's running, and there is network acc
 
 **Authentication:** not needed
 
+**Returns:** A dummy JSON object: `{"message":"pong"}`
+
 Python example (using the [requests library](http://docs.python-requests.org/en/latest/)):
 
     r = requests.post(server_url + '/ping',
                       timeout=10)         # e.g. in case of network problems
-
+    ok = r.status_code == requests.codes.ok
 
 ## Upload data item
 
