@@ -10,6 +10,10 @@ The logger relies on a separate time-tracking application
 Install Timing
 --------------
 
+[Timing](http://timingapp.com/) is available on the
+[Mac App Store](http://itunes.apple.com/app/id431511738)
+for 9.99 EUR.
+
 Required Python modules
 -----------------------
 
