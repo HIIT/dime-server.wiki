@@ -44,13 +44,25 @@ To upload a data item from a logger to be stored in the DiMe server for the auth
 
 The `<DATA_TYPE>` in the endpoint gives the data type of the JSON object being uploaded.
 
-Python example:
+Here is a quick Python example for a SearchEvent, which is sent to the
+`/api/data/searchevent` end point. A
+[full working example][logger_example] can be found in the git repository.
 
+    # Set all the standard event fields
     payload = {
-        # specify payload here as Python dictionary
+        'actor':    'logger-example',
+        'origin':   'my_machine.hiit.fi',
+        'type':     'http://www.hiit.fi/ontologies/dime/#ExampleSearchEvent',
+        'start':    '2015-05-08T14:03:42+0300',
+        'duration': 0,
     }
-    requests.post(server_url + '/data/desktopevent',
+    
+    payload['query'] = 'dummy search'
+    
+    requests.post(server_url + '/data/searchevent',
                              data=json.dumps(payload),
                              headers={'content-type': 'application/json'},
-                             auth=(username, password),
+                             auth=(server_username, server_password),
                              timeout=10)
+
+[logger_example]: https://github.com/HIIT/dime-server/blob/master/scripts/logger-example.py
