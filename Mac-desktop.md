@@ -7,12 +7,17 @@ This document describes the installation of the OS X desktop logger.
 The logger relies on a separate time-tracking application
 [Timing](http://timingapp.com/) available on the Mac App Store.
 
+The logger is located at `DIMEROOT/loggers/desktop`.
+
 Install Timing
 --------------
 
 [Timing](http://timingapp.com/) is available on the
 [Mac App Store](http://itunes.apple.com/app/id431511738)
 for 9.99 EUR.
+
+An AppleScript `timing.scpt` is used to extract all events from Timing
+as a JSON dump.  These events are then processed and sent to DiMe.
 
 Required Python modules
 -----------------------
@@ -25,11 +30,11 @@ The following Python modules are required:
 
 	Homebrew:
 
-Configuration
--------------
+INI-file configuration
+----------------------
 
-The logger is configured using the `user.ini` configuration file.  An
-example is provided as `user.ini.example`:
+The logger is for the most part configured using the `user.ini`
+configuration file.  An example is provided as `user.ini.example`:
 
     $ cp user.ini.example user.ini
 	$ [your_favorite_editor] user.ini
@@ -40,7 +45,7 @@ default values, but it should not be modified directly.  Use
 take precedence over the defaults of `default.ini`. 
 
 The configuration files are split into sections like `[Mysection]`.
-Each configuration option is a key,value pair formatted as `key:
+Each configuration option is a *key,value* pair formatted as `key:
 value`.  All extra whitespace is removed.
 
 All lists in the configuration files use semicolons (`;`) to separate
@@ -80,3 +85,72 @@ extend to multiple lines. An example:
 * `blacklist`: List of substrings in URLs to discard.  Can be used to
   blacklist files, directories, and websites from submission to DiMe.
 
+The successful parsing of the configuration files can be checked with:
+
+	$ ./timing2dime.py confonly
+
+The command should finish without errors.
+
+AppleScript configuration
+-------------------------
+
+The `timing.scpt` needs to be edited with *AppleScript Editor*.  The
+full path of the export file should match the `timingfile`
+configuration option above.
+
+At this stage, the logger is ready to run:
+
+	$ ./timing2dime.py
+
+The logger should finish after a while with the final output being
+something like this:
+
+	Processed 540 entries, submitted 2 entries
+	Finishing the timing2dime.py logger on Fri May  8 14:35:07 2015
+
+The logged items can then be found on the *Data log* tab on the DiMe
+dashboard. 
+
+The status of the logger can be queried with:
+
+	$ ./timing2dime.py status
+
+Launchd configuration
+-------------------------
+
+The logger can be set to run at regular intervals using the
+*launchd* process manager.  Examples of the logger and a status
+notifier for it are provided as `timing2dime.plist.example` and 
+`timing2dime-status.plist.example`:
+
+    $ cp timing2dime.plist.example timing2dime.plist 
+	$ [your_favorite_editor] timing2dime.plist
+
+    $ cp timing2dime-status.plist.example timing2dime-status.plist 
+	$ [your_favorite_editor] timing2dime-status.plist
+
+The DiMe root path should be entered to both
+`Program`/`ProgramArguments` and `WorkingDirectory`.  It is also
+possible to modify the `StartInterval` values.
+
+The scripts can be added to *launchd* as follows: (The first command
+checks the validity of the scripts.)
+
+    $ plutil -lint timing2dime.plist timing2dime-status.plist
+	$ cp timing2dime.plist timing2dime-status.plist ~/Library/LauchAgents
+	$ launchctl load ~/Library/LaunchAgents/timing2dime.plist
+	$ launchctl load ~/Library/LaunchAgents/timing2dime-status.plist
+
+Success can be verified with
+
+	$ launchctl list | grep hiit
+
+which should output something like:
+
+	-	0	fi.hiit.dime.timing2dime-status
+	-	0	fi.hiit.dime.timing2dime
+
+The logger and the status notifier can now be started also manually with:
+
+	$ launchctl start fi.hiit.dime.timing2dime
+	$ launchctl start fi.hiit.dime.timing2dime-status

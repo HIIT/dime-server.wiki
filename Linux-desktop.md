@@ -11,6 +11,8 @@ default at least in all recent Ubuntu distributions.  For supported
 browsers (Google Chrome, Chromium, Firefox), the logger utilizes the
 browser-specific history files.
 
+The logger is located at `DIMEROOT/loggers/desktop`.
+
 
 Required Python modules
 -----------------------
@@ -104,3 +106,22 @@ not work without the Unity desktop.
 * `use`: Whether to use the indicator.
 * `interval`: Update interval in seconds.
 * `icon`: Icon for the indicator.
+
+
+Logging shell commands
+----------------------
+
+Shell commands, such as *cat* or *less*, can be logged using the
+provided `cl2zg.py` script.  For example, in *bash* these functions
+can be added to `~/.bashrc` or `~/.profile` to enable logging of *cat*
+and *less* commands:
+
+	less () {
+		/PATH-TO-DIME/loggers/desktop/cl2zg.py less "$@"
+		command less "$@"
+	}
+
+	cat () {
+		/PATH-TO-DIME/loggers/desktop/cl2zg.py cat "$@"
+		command cat "$@"
+	}
