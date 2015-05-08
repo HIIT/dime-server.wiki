@@ -1,6 +1,6 @@
 
 
-INSTALLING THE LINUX DESKTOP LOGGER
+Installing the Linux Desktop logger
 ===================================
 
 This document describes the installation of the Linux desktop logger
