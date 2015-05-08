@@ -48,7 +48,7 @@ Classes for answers, i.e. feature extraction side
 #### `authentication/`
 
 #### `data/`
-Classes for data types that are stored in DiMe
+Classes for data types that are stored in DiMe.
 
 #### `database/`
 Classes for interfacing with the database (mongodb)
