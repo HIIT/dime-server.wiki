@@ -95,8 +95,9 @@ AppleScript configuration
 -------------------------
 
 The `timing.scpt` needs to be edited with *AppleScript Editor*.  The
-full path of the export file should match the `timingfile`
-configuration option above.
+full path of the **export** file should match the `timingfile`
+configuration option above.  By default, `timing.scpt` extracts events
+from the previous seven days.  This can also be modified here.
 
 At this stage, the logger is ready to run:
 
@@ -118,9 +119,9 @@ The status of the logger can be queried with:
 Launchd configuration
 -------------------------
 
-The logger can be set to run at regular intervals using the
-*launchd* process manager.  Examples of the logger and a status
-notifier for it are provided as `timing2dime.plist.example` and 
+The logger can be set to run at regular intervals using the *launchd*
+process manager.  Examples for the logger and for a status notifier
+for it are provided as `timing2dime.plist.example` and
 `timing2dime-status.plist.example`:
 
     $ cp timing2dime.plist.example timing2dime.plist 
@@ -129,7 +130,7 @@ notifier for it are provided as `timing2dime.plist.example` and
     $ cp timing2dime-status.plist.example timing2dime-status.plist 
 	$ [your_favorite_editor] timing2dime-status.plist
 
-The DiMe root path should be entered to both
+The DiMe root path should be entered to the values of both
 `Program`/`ProgramArguments` and `WorkingDirectory`.  It is also
 possible to modify the `StartInterval` values.
 

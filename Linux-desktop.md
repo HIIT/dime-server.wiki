@@ -108,6 +108,20 @@ not work without the Unity desktop.
 * `icon`: Icon for the indicator.
 
 
+Startup
+-------
+
+The logger can be started with:
+
+	$ ./zg2dime.py
+
+If the Indicator is in use, it should appear on the menu bar on the
+right.  It can be used to ping the server and to see the status of the
+logger.  Note that the browser logging components appear on the
+Indicator at first update, which happends `interval` seconds after
+starting the logger.
+
+
 Logging shell commands
 ----------------------
 
