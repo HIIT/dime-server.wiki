@@ -1,5 +1,6 @@
 This is documentation for DiMe server.
 
+- [Installation (README)](https://github.com/HIIT/dime-server/blob/master/README.md)
 - [API](https://github.com/HIIT/dime-server/wiki/API)
 - [Development](https://github.com/HIIT/dime-server/wiki/Development)
 
