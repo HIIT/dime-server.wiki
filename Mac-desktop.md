@@ -76,28 +76,26 @@ extend to multiple lines. An example:
 
 ### [Timing]
 
-* `applescript_file`: Path to required AppleScript file. **Required**
-* `timingfile`: Path to AppleScript output file. **Required**
-* `datafile`: Path to an internal data file of the logger.  Will be
-  created if does not exist. **Required**
+These should probably be modified:
+
 * `usage_apps`: List of applications that cause UsageEvents. **Required**
 * `modify_apps`: List of applications that cause ModifyEvents. **Required**
 * `blacklist`: List of substrings in URLs to discard.  Can be used to
   blacklist files, directories, and websites from submission to DiMe.
+
+These can probably be left as is:
+
+* `applescript_file`: Path to required AppleScript file. **Required**
+* `timingfile`: Path to AppleScript output file.  See *AppleScript
+  configuration* below if this is changed. **Required**
+* `datafile`: Path to an internal data file of the logger.  Will be
+  created if does not exist. **Required**
 
 The successful parsing of the configuration files can be checked with:
 
 	$ ./timing2dime.py confonly
 
 The command should finish without errors.
-
-AppleScript configuration
--------------------------
-
-The `timing.scpt` needs to be edited with *AppleScript Editor*.  The
-full path of the **export** file should match the `timingfile`
-configuration option above.  By default, `timing.scpt` extracts events
-from the previous seven days.  This can also be modified here.
 
 At this stage, the logger is ready to run:
 
@@ -106,18 +104,37 @@ At this stage, the logger is ready to run:
 The logger should finish after a while with the final output being
 something like this:
 
-	Processed 540 entries, submitted 2 entries
-	Finishing the timing2dime.py logger on Fri May  8 14:35:07 2015
+	Processed 755 entries, submitted 8 entries
+	Found 19 unlogged applications:
+	 [Mendeley Desktop] [BetterSnapTool] [Slack] [Archive Utility] ...
+	Finishing the timing2dime.py logger on Mon May 11 10:44:13 2015
 
 The logged items can then be found on the *Data log* tab on the DiMe
 dashboard. 
+
+### Other commands
+
+#### Status
 
 The status of the logger can be queried with:
 
 	$ ./timing2dime.py status
 
+#### Unlogged applications
+
+As shown above, the unlogged applications are listed on the end of the
+logger output.  The following command can be used to check what
+*Timing* is logging for a certain application, say `Slack`:
+
+	$ ./timing2dime.py showjson="Slack"
+
+If the logged information seems useful, the application can then be
+added to either `usage_apps` or `modify_apps` to start DiMe logging.
+(For `Slack` it is not.)
+
+
 Launchd configuration
--------------------------
+---------------------
 
 The logger can be set to run at regular intervals using the *launchd*
 process manager.  Examples for the logger and for a status notifier
@@ -155,3 +172,15 @@ The logger and the status notifier can now be started also manually with:
 
 	$ launchctl start fi.hiit.dime.timing2dime
 	$ launchctl start fi.hiit.dime.timing2dime-status
+
+
+Optional: AppleScript configuration
+-----------------------------------
+
+If needed, the `timing.scpt` is to be edited with *AppleScript
+Editor*.  In particular, the full path of the **export** file should
+match the `timingfile` configuration option above.
+
+Also, by default `timing.scpt` extracts events from the previous seven
+days.  This can also be modified on the line containing **first day**.
+
