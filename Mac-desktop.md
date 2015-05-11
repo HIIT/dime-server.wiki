@@ -13,11 +13,17 @@ Install Timing
 --------------
 
 [Timing](http://timingapp.com/) is available on the
-[Mac App Store](http://itunes.apple.com/app/id431511738)
-for 9.99 EUR.
+[Mac App Store](http://itunes.apple.com/app/id431511738) for 9.99 EUR.
+Contact Markus Koskela (*@helsinki.fi*) for a gift card.
+
+Timing is able to track the open documents and websites on several
+applications, such as *Safari* or *Google Chrome*. See the
+[Timing FAQ](http://timingapp.com/faq.php) for a full list of
+supported applications.
 
 An AppleScript `timing.scpt` is used to extract all events from Timing
 as a JSON dump.  These events are then processed and sent to DiMe.
+
 
 Required Python modules
 -----------------------
@@ -124,13 +130,13 @@ The status of the logger can be queried with:
 
 As shown above, the unlogged applications are listed on the end of the
 logger output.  The following command can be used to check what
-*Timing* is logging for a certain application, say `Slack`:
+Timing is logging for a certain application, say *Slack*:
 
 	$ ./timing2dime.py showjson="Slack"
 
 If the logged information seems useful, the application can then be
 added to either `usage_apps` or `modify_apps` to start DiMe logging.
-(For `Slack` it is not.)
+(For *Slack* it is not.)
 
 
 Launchd configuration
