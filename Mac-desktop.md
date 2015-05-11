@@ -7,6 +7,14 @@ This document describes the installation of the OS X desktop logger.
 The logger relies on a separate time-tracking application
 [Timing](http://timingapp.com/) available on the Mac App Store.
 
+Timing is able to track the open documents and websites on several
+applications, such as *Safari* or *Google Chrome*. See the
+[Timing FAQ](http://timingapp.com/faq.php) for a full list of
+supported applications.
+
+AppleScript is used to extract all events from Timing as a JSON
+dump.  These events are then processed and sent to DiMe.
+
 The logger is located at `DIMEROOT/loggers/desktop`.
 
 Install Timing
@@ -16,25 +24,18 @@ Install Timing
 [Mac App Store](http://itunes.apple.com/app/id431511738) for 9.99 EUR.
 Contact Markus Koskela (*@helsinki.fi*) for a gift card.
 
-Timing is able to track the open documents and websites on several
-applications, such as *Safari* or *Google Chrome*. See the
-[Timing FAQ](http://timingapp.com/faq.php) for a full list of
-supported applications.
-
-An AppleScript `timing.scpt` is used to extract all events from Timing
-as a JSON dump.  These events are then processed and sent to DiMe.
-
 
 Required Python modules
 -----------------------
 
+The required Python modules can be installed in different ways
+(MacPorts, Homebrew, pip, etc.).  The necessary MacPorts commands are
+currently listed below.
+
 The following Python modules are required:
 
-* requests:
-
-	Macports: `sudo port install py27-requests`
-
-	Homebrew:
+* requests: `sudo port install py27-requests`
+* *what else?*
 
 INI-file configuration
 ----------------------
