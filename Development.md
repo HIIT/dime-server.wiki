@@ -48,9 +48,7 @@ Classes for answers, i.e. feature extraction side
 #### `authentication/`
 
 #### `data/`
-Classes for data types that are stored in DiMe. Current proposal for data class hierarchy (some of these are not yet implemented in code):
-
-![Data class diagram](https://raw.githubusercontent.com/HIIT/dime-server/master/doc/dimedata.png?token=AIQFm--3q1vcd_gmV3lxgNLYuVJfSCbVks5VVepOwA%3D%3D)
+Classes for data types that are stored in DiMe. Current proposal for data class hierarchy (some of these are not yet implemented in code) can be found here: <https://github.com/HIIT/dime-server/raw/master/doc/dimedata.png>.
 
 #### `database/`
 Classes for interfacing with the database (mongodb)
