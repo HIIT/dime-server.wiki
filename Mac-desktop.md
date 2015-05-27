@@ -22,7 +22,7 @@ Install Timing
 
 [Timing](http://timingapp.com/) is available on the
 [Mac App Store](http://itunes.apple.com/app/id431511738) for 9.99 EUR.
-Contact Markus Koskela (*@helsinki.fi*) for a gift card.
+Contact Markus Koskela (*@helsinki.fi*) for a gift card. Note that you need to have an Apple ID linked to the Finnish App Store.
 
 
 Required Python modules
