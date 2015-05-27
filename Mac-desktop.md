@@ -25,8 +25,10 @@ Install Timing
 Contact Markus Koskela (*@helsinki.fi*) for a gift card. Note that you need to have an Apple ID linked to the Finnish App Store.
 
 
-Required Python modules
------------------------
+Required software
+-----------------
+
+### Python modules
 
 The required Python modules can be installed in different ways
 (MacPorts, Homebrew, pip, etc.).  The necessary MacPorts commands are
@@ -36,6 +38,10 @@ The following Python modules are required:
 
 * requests: `sudo port install py27-requests`
 * *what else?*
+
+### Other 
+
+* `sudo port install lynx poppler`
 
 INI-file configuration
 ----------------------
@@ -190,4 +196,3 @@ match the `timingfile` configuration option above.
 
 Also, by default `timing.scpt` extracts events from the previous seven
 days.  This can also be modified on the line containing **first day**.
-
