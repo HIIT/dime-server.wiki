@@ -168,7 +168,7 @@ The scripts can be added to *launchd* as follows: (The first command
 checks the validity of the scripts.)
 
     $ plutil -lint timing2dime.plist timing2dime-status.plist
-	$ cp timing2dime.plist timing2dime-status.plist ~/Library/LauchAgents
+	$ cp timing2dime.plist timing2dime-status.plist ~/Library/LaunchAgents
 	$ launchctl load ~/Library/LaunchAgents/timing2dime.plist
 	$ launchctl load ~/Library/LaunchAgents/timing2dime-status.plist
 
