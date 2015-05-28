@@ -3,7 +3,9 @@ DiMe server is developed in Java using the
 [Spring Boot][boot] which provides easy auto-configuration.
 
 To start developing you just need the code, the Java 7 JDK (or newer)
-and you favourite text editor.
+and you favourite text editor. Just typing `make` in the command line
+will run `gradle` which downloads any Java requirements, including
+Spring framework.
 
 # Directory structure:
 
@@ -13,8 +15,8 @@ and you favourite text editor.
 
 ## `doc/`
 
-Various bits and pieces of documentation.  Will mostly be moved to the
-github wiki.
+Various bits and pieces of "documentation". Most documentation should
+be here in the github wiki.
 
 
 ## `src/main/`

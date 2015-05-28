@@ -65,4 +65,23 @@ Here is a quick Python example for a SearchEvent, which is sent to the
                              auth=(server_username, server_password),
                              timeout=10)
 
+## Download data item(s)
+
+(Not implemented yet)
+
+## Fetch an answer
+
+**Endpoint:** `/api/answer/<FEATURENAME>`
+
+**Method:** GET
+
+**Authentication:** required
+
+**Returns:** a calculated answer (i.e. feature), typically given some
+  GET parameters. Answers could be calculated at given times ("cron"),
+  at each upload, or when needed ("just-in-time"). Currently only the
+  latter implemented...
+
+
+
 [logger_example]: https://github.com/HIIT/dime-server/blob/master/scripts/logger-example.py
