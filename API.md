@@ -52,8 +52,14 @@ you need a new data class, it should be implemented as subclass of the
 existing ones - please discuss it first e.g. in the
 [#dime channel on Slack](https://reknow.slack.com/messages/dime/).
 
-Here is a quick Python example for a SearchEvent, which is sent to the
-`/api/data/searchevent` end point. A
+Typically the uploaded data item is of the `Event` type, or a
+subclass. It may refer to an InformationElement object (typically
+embedded in the JSON). For example a `DesktopEvent` indicating that a
+`Document` has been modified.
+
+
+Here is a quick Python example for a `SearchEvent`, which is sent to
+the `/api/data/searchevent` end point. A
 [full working example][logger_example] can be found in the git
 repository.
 
