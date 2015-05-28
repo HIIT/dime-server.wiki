@@ -78,10 +78,12 @@ repository.
 
 (Not implemented yet)
 
-## Search InformationElements
+## Text search
 
 Perform a text search on existing InformationElements (documents,
-posts, etc) in the DiMe.
+posts, etc) in the DiMe.  The current backend implementation uses
+[MongoDB's built-in text query][mongodb_text], but we may want to 
+replace it with Lucene in the future.
 
 **Endpoint:** `/api/search?query=<QUERY TEXT>`
 
@@ -117,6 +119,6 @@ the git repository.
   latter implemented...
 
 
-
+[mongodb_text]: http://docs.mongodb.org/manual/reference/operator/query/text/
 [logger_example]: https://github.com/HIIT/dime-server/blob/master/scripts/logger-example.py
 [search_example]: https://github.com/HIIT/dime-server/blob/master/scripts/search-example.py
