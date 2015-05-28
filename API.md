@@ -53,7 +53,7 @@ existing ones - please discuss it first e.g. in the
 [#dime channel on Slack](https://reknow.slack.com/messages/dime/).
 
 Typically the uploaded data item is of the `Event` type, or a
-subclass. It may refer to an InformationElement object (typically
+subclass. It may refer to an `InformationElement` object (typically
 embedded in the JSON). For example a `DesktopEvent` indicating that a
 `Document` has been modified.
 
@@ -86,7 +86,7 @@ repository.
 
 ## Text search
 
-Perform a text search on existing InformationElements (documents,
+Perform a text search on existing `InformationElement`s (documents,
 posts, etc) in the DiMe.  The current backend implementation uses
 [MongoDB's built-in text query][mongodb_text], but we may want to 
 replace it with Lucene in the future.
@@ -97,7 +97,7 @@ replace it with Lucene in the future.
 
 **Authentication:** required
 
-**Returns:** A list of InformationElement objects together with a
+**Returns:** A list of `InformationElement` objects together with a
   score indicating the relevance of the object to the search query.
   The list is sorted by this score, descending.
 
