@@ -32,7 +32,8 @@ Python example (using the [requests library](http://docs.python-requests.org/en/
 
 ## Upload data item
 
-To upload a data item from a logger to be stored in the DiMe server for the authenticated user.
+To upload a data item from a logger to be stored in the DiMe server
+for the authenticated user.
 
 **Endpoint:** `/data/<DATA_TYPE>`
 
@@ -40,13 +41,21 @@ To upload a data item from a logger to be stored in the DiMe server for the auth
 
 **Authentication:** required
 
-**Returns:** the uploaded JSON object as it was inserted (possibly some fields may be modified or added in the server)
+**Returns:** the uploaded JSON object as it was inserted (possibly
+  some fields may be modified or added in the server)
 
-The `<DATA_TYPE>` in the endpoint gives the data type of the JSON object being uploaded.
+The `<DATA_TYPE>` in the endpoint gives the data type of the JSON
+object being uploaded. The current proposal for data class hierarchy
+(some of these are not yet implemented in code) can be found here:
+<https://github.com/HIIT/dime-server/raw/master/doc/dimedata.png>. If
+you need a new data class, it should be implemented as subclass of the
+existing ones - please discuss it first e.g. in the
+[#dime channel on Slack](https://reknow.slack.com/messages/dime/).
 
 Here is a quick Python example for a SearchEvent, which is sent to the
 `/api/data/searchevent` end point. A
-[full working example][logger_example] can be found in the git repository.
+[full working example][logger_example] can be found in the git
+repository.
 
     # Set all the standard event fields
     payload = {
@@ -69,6 +78,31 @@ Here is a quick Python example for a SearchEvent, which is sent to the
 
 (Not implemented yet)
 
+## Search InformationElements
+
+Perform a text search on existing InformationElements (documents,
+posts, etc) in the DiMe.
+
+**Endpoint:** `/api/search?query=<QUERY TEXT>`
+
+**Method:** GET
+
+**Authentication:** required
+
+**Returns:** A list of InformationElement objects together with a
+  score indicating the relevance of the object to the search query.
+  The list is sorted by this score, descending.
+
+Here is a quick Python example which performs a text search for the
+word "dime". A [full working example][search_example] can be found in
+the git repository.
+
+    r = requests.get(server_url + '/search?query=dime',
+                     headers={'content-type': 'application/json'},
+                     auth=(server_username, server_password),
+                     timeout=10)
+
+
 ## Fetch an answer
 
 **Endpoint:** `/api/answer/<FEATURENAME>`
@@ -85,3 +119,4 @@ Here is a quick Python example for a SearchEvent, which is sent to the
 
 
 [logger_example]: https://github.com/HIIT/dime-server/blob/master/scripts/logger-example.py
+[search_example]: https://github.com/HIIT/dime-server/blob/master/scripts/search-example.py
