@@ -24,6 +24,7 @@ Install Timing
 [Mac App Store](http://itunes.apple.com/app/id431511738) for 9.99 EUR.
 Contact Markus Koskela (*@helsinki.fi*) for a gift card. Note that you need to have an Apple ID linked to the Finnish App Store.
 
+There is also a free version of [Timing](http://timingapp.com/), but it has not yet been verified to work with the logger.
 
 Required software
 -----------------
@@ -31,17 +32,23 @@ Required software
 ### Python modules
 
 The required Python modules can be installed in different ways
-(MacPorts, Homebrew, pip, etc.).  The necessary MacPorts commands are
-currently listed below.
+(MacPorts, Homebrew, pip, etc.).  
 
-The following Python modules are required:
+The Python module `requests` is required:
 
-* requests: `sudo port install py27-requests`
-* *what else?*
+#### MacPorts: 
 
-### Other 
+    sudo port install py27-requests
 
-* `sudo port install lynx poppler`
+#### Homebrew:
+
+### Other software
+
+#### MacPorts:
+
+    sudo port install lynx poppler
+
+#### Homebrew:
 
 INI-file configuration
 ----------------------
