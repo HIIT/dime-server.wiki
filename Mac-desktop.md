@@ -32,9 +32,7 @@ Required software
 ### Python modules
 
 The required Python modules can be installed in different ways
-(MacPorts, Homebrew, pip, etc.).  
-
-The Python module `requests` is required:
+(MacPorts, Homebrew, pip, etc.).  Currently, the Python module `requests` is required: 
 
 #### MacPorts: 
 
