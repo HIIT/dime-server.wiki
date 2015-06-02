@@ -26,6 +26,11 @@ Contact Markus Koskela (*@helsinki.fi*) for a gift card. Note that you need to h
 
 There is also a free version of Timing available [here](http://timingapp.com/), but it does not seem to work with the logger.
 
+For Timing to properly gather data one needs to change the privacy
+accessibility from System Preferences as follows:
+go to System Preferences > Privacy > Accessibility > (Choose) TimingHelper (for allowing it to control 
+your computer).
+
 Required software
 -----------------
 
