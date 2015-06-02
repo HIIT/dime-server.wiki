@@ -40,6 +40,8 @@ The required Python modules can be installed in different ways
 
 #### Homebrew:
 
+    sudo brew install py
+
 ### Other software
 
 #### MacPorts:
@@ -47,6 +49,8 @@ The required Python modules can be installed in different ways
     sudo port install lynx poppler
 
 #### Homebrew:
+
+    brew install lynx poppler
 
 INI-file configuration
 ----------------------
