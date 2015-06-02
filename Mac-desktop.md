@@ -1,7 +1,7 @@
 
 
 Installing the Mac Desktop logger
-===================================
+=================================
 
 This document describes the installation of the OS X desktop logger.
 The logger relies on a separate time-tracking application
