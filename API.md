@@ -4,13 +4,23 @@ All API calls are HTTP GET or POST requests to a given DiMe server endpoint:
 
     http://<SERVER_HOST>/api/<ENDPOINT_HERE>
 
-Where `<SERVER_HOST>` is replaced with the hostname and port number where the DiMe server is running, typically `localhost:8080` when developing in your local machine.
+Where `<SERVER_HOST>` is replaced with the hostname and port number
+where the DiMe server is running, typically `localhost:8080` when
+developing in your local machine.
 
 The payload (if any) is always a JSON formatted object.
 
+This page tries to be a general description of the API, a more
+detailed description which is automatically generated from the code
+can be found here: <http://www.hiit.fi/g/reknow/apidoc/dime-server/>
+(requires a HIIT user account to access).
+
 ## Authentication
 
-At the moment we use simple HTTP username and password. In the future we will likely use OAuth 2.0. Some general API calls may not need authentication. Any calls accessing or uploading data for a given person need authentication.
+At the moment we use simple HTTP username and password. In the future
+we will likely use OAuth 2.0. Some general API calls may not need
+authentication. Any calls accessing or uploading data for a given
+person need authentication.
 
 ## Ping
 
