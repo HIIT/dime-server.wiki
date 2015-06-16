@@ -117,6 +117,11 @@ These can probably be left as is:
   configuration* below if this is changed. **Required**
 * `datafile`: Path to an internal data file of the logger.  Will be
   created if does not exist. **Required**
+* `logger_interval`: the time interval between consequtive logger 
+  executions in *launchd*  
+* `status_interval`: the time interval between consequtive logger 
+  status notifier executions in *launchd*
+
 
 The successful parsing of the configuration files can be checked with:
 
@@ -164,38 +169,15 @@ Launchd configuration
 ---------------------
 
 The logger can be set to run at regular intervals using the *launchd*
-process manager.  Examples for the logger and for a status notifier
-for it are provided as `timing2dime.plist.example` and
-`timing2dime-status.plist.example`:
+process manager.  Templates for the logger and for a status notifier
+for it are provided as `timing2dime.plist.template` and
+`timing2dime-status.plist.template`.
 
-    cp timing2dime.plist.example timing2dime.plist 
-    [your_favorite_editor] timing2dime.plist
+To add the logger into *launchd*, run the command:
 
-    cp timing2dime-status.plist.example timing2dime-status.plist 
-    [your_favorite_editor] timing2dime-status.plist
+    ./timing2dime_launchd.py
 
-The DiMe root path should be entered to the values of both
-`Program`/`ProgramArguments` and `WorkingDirectory`.  It is also
-possible to modify the `StartInterval` values.
-
-The scripts can be added to *launchd* as follows: (The first command
-checks the validity of the scripts.)
-
-    plutil -lint timing2dime.plist timing2dime-status.plist
-    cp timing2dime.plist timing2dime-status.plist ~/Library/LaunchAgents
-    launchctl load ~/Library/LaunchAgents/timing2dime.plist
-    launchctl load ~/Library/LaunchAgents/timing2dime-status.plist
-
-Success can be verified with
-
-    launchctl list | grep hiit
-
-which should output something like:
-
-	-	0	fi.hiit.dime.timing2dime-status
-	-	0	fi.hiit.dime.timing2dime
-
-The logger and the status notifier can now be started also manually with:
+The logger and the status notifier are now set to run at regular intervals, defined in `logger_interval` and `status_interval`.  They can now be started also manually with:
 
     launchctl start fi.hiit.dime.timing2dime
     launchctl start fi.hiit.dime.timing2dime-status
