@@ -63,8 +63,8 @@ INI-file configuration
 The logger is for the most part configured using the `user.ini`
 configuration file.  An example is provided as `user.ini.example`:
 
-    $ cp user.ini.example user.ini
-	$ [your_favorite_editor] user.ini
+    cp user.ini.example user.ini
+    [your_favorite_editor] user.ini
 
 There is also a second configuration file named `default.ini` for
 default values, but it should not be modified directly.  Use
@@ -120,13 +120,13 @@ These can probably be left as is:
 
 The successful parsing of the configuration files can be checked with:
 
-	$ ./timing2dime.py confonly
+	./timing2dime.py confonly
 
 The command should finish without errors.
 
 At this stage, the logger is ready to run:
 
-	$ ./timing2dime.py
+	./timing2dime.py
 
 The logger should finish after a while with the final output being
 something like this:
@@ -145,7 +145,7 @@ dashboard.
 
 The status of the logger can be queried with:
 
-	$ ./timing2dime.py status
+	./timing2dime.py status
 
 #### Unlogged applications
 
@@ -153,7 +153,7 @@ As shown above, the unlogged applications are listed on the end of the
 logger output.  The following command can be used to check what
 Timing is logging for a certain application, say *Slack*:
 
-	$ ./timing2dime.py showjson="Slack"
+	./timing2dime.py showjson="Slack"
 
 If the logged information seems useful, the application can then be
 added to either `usage_apps` or `modify_apps` to start DiMe logging.
@@ -168,11 +168,11 @@ process manager.  Examples for the logger and for a status notifier
 for it are provided as `timing2dime.plist.example` and
 `timing2dime-status.plist.example`:
 
-    $ cp timing2dime.plist.example timing2dime.plist 
-	$ [your_favorite_editor] timing2dime.plist
+    cp timing2dime.plist.example timing2dime.plist 
+    [your_favorite_editor] timing2dime.plist
 
-    $ cp timing2dime-status.plist.example timing2dime-status.plist 
-	$ [your_favorite_editor] timing2dime-status.plist
+    cp timing2dime-status.plist.example timing2dime-status.plist 
+    [your_favorite_editor] timing2dime-status.plist
 
 The DiMe root path should be entered to the values of both
 `Program`/`ProgramArguments` and `WorkingDirectory`.  It is also
@@ -181,14 +181,14 @@ possible to modify the `StartInterval` values.
 The scripts can be added to *launchd* as follows: (The first command
 checks the validity of the scripts.)
 
-    $ plutil -lint timing2dime.plist timing2dime-status.plist
-	$ cp timing2dime.plist timing2dime-status.plist ~/Library/LaunchAgents
-	$ launchctl load ~/Library/LaunchAgents/timing2dime.plist
-	$ launchctl load ~/Library/LaunchAgents/timing2dime-status.plist
+    plutil -lint timing2dime.plist timing2dime-status.plist
+    cp timing2dime.plist timing2dime-status.plist ~/Library/LaunchAgents
+    launchctl load ~/Library/LaunchAgents/timing2dime.plist
+    launchctl load ~/Library/LaunchAgents/timing2dime-status.plist
 
 Success can be verified with
 
-	$ launchctl list | grep hiit
+    launchctl list | grep hiit
 
 which should output something like:
 
@@ -197,8 +197,8 @@ which should output something like:
 
 The logger and the status notifier can now be started also manually with:
 
-	$ launchctl start fi.hiit.dime.timing2dime
-	$ launchctl start fi.hiit.dime.timing2dime-status
+    launchctl start fi.hiit.dime.timing2dime
+    launchctl start fi.hiit.dime.timing2dime-status
 
 
 Optional: AppleScript configuration
