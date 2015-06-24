@@ -8,4 +8,5 @@ Loggers
 
 - [Linux desktop logger](https://github.com/HIIT/dime-server/wiki/Linux-desktop)
 - [Mac desktop logger](https://github.com/HIIT/dime-server/wiki/Mac-desktop)
+- [Cross-platform browser logger](https://github.com/HIIT/dime-server/wiki/Browser-logger)
 
