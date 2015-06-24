@@ -6,7 +6,7 @@ Installing the Browser logger on Windows
 This document describes the installation of the cross-platform browser
 history logger for Windows.  It is also possible to install the logger
 on Linux and OS X, but there are also platform-specific desktop
-loggers on these platform that include browser logging:
+loggers for these platforms that include browser logging:
 
 - [Linux desktop logger](https://github.com/HIIT/dime-server/wiki/Linux-desktop)
 - [Mac desktop logger](https://github.com/HIIT/dime-server/wiki/Mac-desktop)
