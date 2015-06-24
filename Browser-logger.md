@@ -34,15 +34,13 @@ The following Python modules are required:
 ### Lynx
 
 Download Lynx *(Latest built with curses (not color-style))* from
-[http://invisible-island.net/lynx](http://invisible-island.net/lynx)
-and install it to the default location: `C:\Program Files (x86)\Lynx -
-web browser`.
+http://invisible-island.net/lynx and install it to the default
+location: `C:\Program Files (x86)\Lynx - web browser`.
 
 Test running Lynx.  If an error message appears about missing `.dll`
-libraries, install Win32 OpenSSL Light from
-[http://slproweb.com/products/Win32OpenSSL.html](http://slproweb.com/products/Win32OpenSSL.html).
-During the installation, copy the OpenSSL libraries to the system
-directory.
+libraries, install *Win32 OpenSSL Light* from
+http://slproweb.com/products/Win32OpenSSL.html .  During the
+installation, copy the OpenSSL libraries to the system directory.
 
 Configuration
 -------------
