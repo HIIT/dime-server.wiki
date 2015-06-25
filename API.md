@@ -92,7 +92,28 @@ repository.
 
 ## Download data item(s)
 
-(Not implemented yet)
+Currently we only have implemented a simple method that dumps every `InformationElement` from DiMe.
+
+**Endpoint:** `/api/data/informationelement`
+
+**Method:** GET
+
+**Authentication:** required
+
+**Returns:** A list of `InformationElement` objects in an unspecified order.
+
+Here is a quick Python example. A [full working example][getall_example] can be found in
+the git repository.
+
+    r = requests.get(server_url + '/data/informationelement',
+                     headers={'content-type': 'application/json'},
+                     auth=(server_username, server_password),
+                     timeout=10)
+    data = r.json()
+
+    # loop through each returned InformationElement and print their URI
+    for elem in data:
+      print(elem['uri'])
 
 ## Text search
 
@@ -138,3 +159,4 @@ the git repository.
 [mongodb_text]: http://docs.mongodb.org/manual/reference/operator/query/text/
 [logger_example]: https://github.com/HIIT/dime-server/blob/master/scripts/logger-example.py
 [search_example]: https://github.com/HIIT/dime-server/blob/master/scripts/search-example.py
+[getall_example]: https://github.com/HIIT/dime-server/blob/master/scripts/get-all.py
