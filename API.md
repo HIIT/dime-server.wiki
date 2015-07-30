@@ -40,12 +40,12 @@ Python example (using the [requests library](http://docs.python-requests.org/en/
                       timeout=10)         # e.g. in case of network problems
     ok = r.status_code == requests.codes.ok
 
-## Upload data item
+## Upload event
 
-To upload a data item from a logger to be stored in the DiMe server
-for the authenticated user.
+To upload an event from a logger to be stored in the DiMe server for
+the authenticated user.
 
-**Endpoint:** `/data/<DATA_TYPE>`
+**Endpoint:** `/data/event`
 
 **Method:** POST
 
@@ -54,18 +54,14 @@ for the authenticated user.
 **Returns:** the uploaded JSON object as it was inserted (possibly
   some fields may be modified or added in the server)
 
-The `<DATA_TYPE>` in the endpoint gives the data type of the JSON
-object being uploaded. The current proposal for data class hierarchy
-(some of these are not yet implemented in code) can be found here:
+The POST data is the JSON of the event being uploaded. It is important
+that it has a '@type' property that specifies the data type of the
+event. The current proposal for data class hierarchy (some of these
+are not yet implemented in code) can be found here:
 <https://github.com/HIIT/dime-server/raw/master/doc/dimedata.png>. If
 you need a new data class, it should be implemented as subclass of the
 existing ones - please discuss it first e.g. in the
 [#dime channel on Slack](https://reknow.slack.com/messages/dime/).
-
-Typically the uploaded data item is of the `Event` type, or a
-subclass. It may refer to an `InformationElement` object (typically
-embedded in the JSON). For example a `DesktopEvent` indicating that a
-`Document` has been modified.
 
 
 Here is a quick Python example for a `SearchEvent`, which is sent to
@@ -75,6 +71,7 @@ repository.
 
     # Set all the standard event fields
     payload = {
+	    '@type':    'SearchEvent'
         'actor':    'logger-example',
         'origin':   'my_machine.hiit.fi',
         'type':     'http://www.hiit.fi/ontologies/dime/#ExampleSearchEvent',
@@ -84,7 +81,7 @@ repository.
     
     payload['query'] = 'dummy search'
     
-    requests.post(server_url + '/data/searchevent',
+    requests.post(server_url + '/data/event',
                              data=json.dumps(payload),
                              headers={'content-type': 'application/json'},
                              auth=(server_username, server_password),
