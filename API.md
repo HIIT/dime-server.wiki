@@ -38,7 +38,6 @@ Python example (using the [requests library](http://docs.python-requests.org/en/
 
 Example of response:
 
-    HTTP/1.1 200 OK
     {
       "message": "pong"
     }
