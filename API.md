@@ -95,7 +95,7 @@ repository.
                              auth=(server_username, server_password),
                              timeout=10)
 
-*TODO* Add an example with an InformationElement included.
+**TODO** Add an example with an InformationElement embedded.
 
 
 ## Download data item(s)
