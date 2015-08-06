@@ -10,10 +10,6 @@ developing in your local machine.
 
 The payload (if any) is always a JSON formatted object.
 
-This page tries to be a general description of the API, a more
-detailed description which is automatically generated from the code
-can be found here: <http://www.hiit.fi/g/reknow/apidoc/dime-server/>
-(requires a HIIT user account to access).
 
 ## Authentication
 
@@ -40,6 +36,14 @@ Python example (using the [requests library](http://docs.python-requests.org/en/
                       timeout=10)         # e.g. in case of network problems
     ok = r.status_code == requests.codes.ok
 
+Example of response:
+
+    HTTP/1.1 200 OK
+    {
+      "message": "pong"
+    }
+
+
 ## Upload event
 
 To upload an event from a logger to be stored in the DiMe server for
@@ -56,12 +60,17 @@ the authenticated user.
 
 The POST data is the JSON of the event being uploaded. It is important
 that it has a '@type' property that specifies the data type of the
-event. The current proposal for data class hierarchy (some of these
-are not yet implemented in code) can be found here:
-<https://github.com/HIIT/dime-server/raw/master/doc/dimedata.png>. If
-you need a new data class, it should be implemented as subclass of the
-existing ones - please discuss it first e.g. in the
-[#dime channel on Slack](https://reknow.slack.com/messages/dime/).
+event, the data type should be one of the event classes in DiMe, which
+can be found in the source directory:
+[`src/main/java/fi/hiit/dime/data`](https://github.com/HIIT/dime-server/tree/master/src/main/java/fi/hiit/dime/data).
+You can also see the class hierarchy from the
+[javadoc page](http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.html)
+(requires HIIT username/password).
+
+If you need a new data class, it should be implemented as subclass of
+the existing ones - please discuss it first e.g. in the
+[#dime channel on Slack](https://reknow.slack.com/messages/dime/) or
+send an email to <mats.sjoberg@helsinki.fi>.
 
 
 Here is a quick Python example for a `SearchEvent`, which is sent to
@@ -86,6 +95,9 @@ repository.
                              headers={'content-type': 'application/json'},
                              auth=(server_username, server_password),
                              timeout=10)
+
+*TODO* Add an example with an InformationElement included.
+
 
 ## Download data item(s)
 
@@ -137,6 +149,44 @@ the git repository.
                      headers={'content-type': 'application/json'},
                      auth=(server_username, server_password),
                      timeout=10)
+
+Example of returned JSON:
+
+    [
+      {
+        "plainTextContent": "Some text content\n",
+        "user": {
+          "id": "5524d8ede4b06e42cc0e0aca",
+          "role": "USER",
+          "username": "testuser"
+        },
+        "uri": "file:///home/testuser/some_file.txt",
+        "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
+        "mimeType": "text/plain",
+        "timeCreated": 1430142736819,
+        "id": "d8b5b874e4bae5a6f6260e1042281e91c69d305e",
+        "timeModified": 1430142736819,
+        "score": 0.75627613,
+        "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
+      },
+      {
+        "plainTextContent": "Some other text content",
+        "user": {
+          "id": "5524d8ede4b06e42cc0e0aca",
+          "role": "USER",
+          "username": "testuser"
+        },
+        "uri": "file:///home/testuser/another_file.txt",
+        "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
+        "mimeType": "text/plain",
+        "timeCreated": 1430142737246,
+        "id": "99db4832be27cff6b08a1f91afbf0401cad49d15",
+        "timeModified": 1430142737246,
+        "score": 0.75342464,
+        "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
+      }
+    ]
+
 
 
 ## Fetch an answer
