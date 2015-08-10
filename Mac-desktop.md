@@ -37,15 +37,15 @@ Required software
 ### Python modules
 
 The required Python modules can be installed in different ways
-(MacPorts, Homebrew, pip, etc.).  Currently, the Python module `requests` is required: 
+(MacPorts, Homebrew, pip, etc.).  Currently, the Python modules `requests` and `Beautiful Soup` are required: 
 
 #### MacPorts: 
 
-    sudo port install py27-requests
+    sudo port install py27-requests py27-beautifulsoup
 
 #### Homebrew:
 
-    sudo brew install py
+    TODO
 
 ### Other software
 
