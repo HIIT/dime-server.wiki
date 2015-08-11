@@ -38,26 +38,26 @@ are explained below in the comments.
 	"origin": "hp8x-15.cs.helsinki.fi", 
 	// time stamp when the event was started
 	"start": "2015-08-11T12:56:53Z", 
-	//www.semanticdesktop.org/ontologies/2010/01/25/nuao#UsageEvent" // type using the Semantic Desktop ontology
-	"type": "http:
+	// type using the Semantic Desktop ontology
+	"type": "http://www.semanticdesktop.org/ontologies/2010/01/25/nuao#UsageEvent"
 	// the contained InformationElement
 	"targettedResource": {
 	    // the Java class
 	    "@type": "Document", 
 		// a unique id, if left empty DiMe will generate a random id
 		"id": "d74fa5afb9c04e148fc75a640348f8648c17812b",  
-		//www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
-		"isStoredAs": "http:
+		// 
+		"isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
 		// mime type, optional
 		"mimeType": "text/html", 
 		// the plain text, used for search
 		"plainTextContent": "The revolution has begun...", 
 		// title of the document
 		"title": "Revolution of Knowledge Work | Revolution of Knowledge Work", 
-		//www.semanticdesktop.org/ontologies/2007/03/22/nfo#Document", // type using the Semantic Desktop ontology
-		"type": "http:
-		//www.reknow.fi/" // the URI of the web page or document
-		"uri": "http:
+		// type using the Semantic Desktop ontology
+		"type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Document", 
+		// the URI of the web page or document
+		"uri": "http://www.reknow.fi/" 
     },
 }
 ```
