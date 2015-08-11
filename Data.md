@@ -28,21 +28,36 @@ are explained below in the comments.
 
 ```javascript
 {
-    "@type": "DesktopEvent", // this corresponds to the Java event class
-    "actor": "Firefox", // the program that produced the event, here the web browser
-    "id": "f9654c54d7f38acfe179b04de8c0554ea1d6481b", // a unique id, if left empty DiMe will generate a random id
-    "origin": "hp8x-15.cs.helsinki.fi", // typically the host name of the computer where the event was generated
-    "start": "2015-08-11T12:56:53Z", // time stamp when the event was started
-    "type": "http://www.semanticdesktop.org/ontologies/2010/01/25/nuao#UsageEvent" // type using the Semantic Desktop ontology
-    "targettedResource": {  // the contained InformationElement
-        "@type": "Document", // the Java class
-        "id": "d74fa5afb9c04e148fc75a640348f8648c17812b",  // a unique id, if left empty DiMe will generate a random id
-        "isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
-        "mimeType": "text/html", // mime type, optional
-        "plainTextContent": "The revolution has begun...", // the plain text, used for search
-        "title": "Revolution of Knowledge Work | Revolution of Knowledge Work", // title of the document
-        "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Document", // type using the Semantic Desktop ontology
-        "uri": "http://www.reknow.fi/" // the URI of the web page or document
+    // this corresponds to the Java event class
+    "@type": "DesktopEvent",	
+    // the program that produced the event, here the web browser
+    "actor": "Firefox", 
+	// a unique id, if left empty DiMe will generate a random id
+	"id": "f9654c54d7f38acfe179b04de8c0554ea1d6481b", 
+	// typically the host name of the computer where the event was generated
+	"origin": "hp8x-15.cs.helsinki.fi", 
+	// time stamp when the event was started
+	"start": "2015-08-11T12:56:53Z", 
+	//www.semanticdesktop.org/ontologies/2010/01/25/nuao#UsageEvent" // type using the Semantic Desktop ontology
+	"type": "http:
+	// the contained InformationElement
+	"targettedResource": {
+	    // the Java class
+	    "@type": "Document", 
+		// a unique id, if left empty DiMe will generate a random id
+		"id": "d74fa5afb9c04e148fc75a640348f8648c17812b",  
+		//www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
+		"isStoredAs": "http:
+		// mime type, optional
+		"mimeType": "text/html", 
+		// the plain text, used for search
+		"plainTextContent": "The revolution has begun...", 
+		// title of the document
+		"title": "Revolution of Knowledge Work | Revolution of Knowledge Work", 
+		//www.semanticdesktop.org/ontologies/2007/03/22/nfo#Document", // type using the Semantic Desktop ontology
+		"type": "http:
+		//www.reknow.fi/" // the URI of the web page or document
+		"uri": "http:
     },
 }
 ```
