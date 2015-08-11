@@ -38,9 +38,7 @@ we will likely use OAuth 2.0. Some general API calls may not need
 authentication. Any calls accessing or uploading data for a given
 person need authentication.
 
-## API
-
-Below each API endpoint is documented individually.
+## API endpoints
 
 ### Ping
 
