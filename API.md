@@ -1,6 +1,26 @@
 # DiMe server API
 
-All API calls are HTTP GET or POST requests to a given DiMe server endpoint:
+The most important parts of the API are:
+
+- [Uploading an event](#upload-event). This is the main way that
+  applications and loggers insert time-specific data into DiMe, e.g.
+  "the user has looked at a document", "the users pulse is so-and-so".
+  Some events contain linked InformationElements, such as the document
+  that was looked at.
+
+- [Fetch an answer](#fetch-an-answer). Retrieve an answer (feature)
+  calculated from the uploaded data. Such as the number of documents
+  views yesterday, the average pulse between 9 and 10 this morning,
+  etc.
+
+- [Text search](#text-search]. Search the user's DiMe for
+  InformationElement objects that match a given text.
+
+
+## API call format
+
+All API calls are HTTP GET or POST requests to a given DiMe server
+endpoint:
 
     http://<SERVER_HOST>/api/<ENDPOINT_HERE>
 
@@ -18,7 +38,11 @@ we will likely use OAuth 2.0. Some general API calls may not need
 authentication. Any calls accessing or uploading data for a given
 person need authentication.
 
-## Ping
+## API
+
+Below each API endpoint is documented individually.
+
+### Ping
 
 A way to "ping" the dime-server to see if it's running, and there is network access.
 
@@ -28,7 +52,7 @@ A way to "ping" the dime-server to see if it's running, and there is network acc
 
 **Authentication:** not needed
 
-**Returns:** A dummy JSON object: `{"message":"pong"}`
+**Returns:** A dummy JSON object.
 
 Python example (using the [requests library](http://docs.python-requests.org/en/latest/)):
 
@@ -43,7 +67,7 @@ Example of response:
     }
 
 
-## Upload event
+### Upload event
 
 To upload an event from a logger to be stored in the DiMe server for
 the authenticated user.
@@ -98,11 +122,11 @@ repository.
 **TODO** Add an example with an InformationElement embedded.
 
 
-## Download data item(s)
+### Download data item(s)
 
 Currently we only have implemented a simple method that dumps every `InformationElement` from DiMe.
 
-**Endpoint:** `/api/data/informationelement`
+**Endpoint:** `/data/informationelement`
 
 **Method:** GET
 
@@ -123,14 +147,14 @@ the git repository.
     for elem in data:
       print(elem['uri'])
 
-## Text search
+### Text search
 
 Perform a text search on existing `InformationElement`s (documents,
 posts, etc) in the DiMe.  The current backend implementation uses
 [MongoDB's built-in text query][mongodb_text], but we may want to 
 replace it with Lucene in the future.
 
-**Endpoint:** `/api/search?query=<QUERY TEXT>`
+**Endpoint:** `/search?query=<QUERY TEXT>`
 
 **Method:** GET
 
@@ -188,9 +212,9 @@ Example of returned JSON:
 
 
 
-## Fetch an answer
+### Fetch an answer
 
-**Endpoint:** `/api/answer/<FEATURENAME>`
+**Endpoint:** `/answer/<FEATURENAME>`
 
 **Method:** GET
 
