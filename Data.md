@@ -17,30 +17,34 @@ when the user closes the same document are represented by the
 
 # Example
 
-Below is an example of a `DesktopEvent` expressed in JSON with its
-corresponding `Document`. This example represents a user having accessed a web
-page, i.e. the document is the web page in this case. JSON is the format used for uploading to and
-downloading from DiMe. 
+Below is an example of a `DesktopEvent` with its corresponding
+`Document`. This example represents a user having accessed a web page,
+i.e. the document is the web page in this case, and the event
+specifies when the web page was accessed.
+
+The example is given below in JSON, which is the data format used for
+uploading to and downloading from DiMe. The fields and their meaning
+are explained below in the comments.
 
 ```javascript
-{  
-    "@type": "DesktopEvent", // Here, bla bla  
-    "actor": "Firefox",  
-    "id": "f9654c54d7f38acfe179b04de8c0554ea1d6481b",  
-    "origin": "hp8x-15.cs.helsinki.fi",  
-    "start": "2015-08-11T12:56:53Z",  
-    "targettedResource": {  
-        "@type": "Document",  
-        "id": "d74fa5afb9c04e148fc75a640348f8648c17812b",  
-        "isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",  
-        "mimeType": "text/html; charset=utf-8",  
-        "plainTextContent": "The revolution has begun...",  
-        "title": "Revolution of Knowledge Work | Revolution of Knowledge Work",  
-        "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Document",  
-        "uri": "http://www.reknow.fi/"  
-    },  
-    "type": "http://www.semanticdesktop.org/ontologies/2010/01/25/nuao#UsageEvent"  
-}  
+{
+    "@type": "DesktopEvent", // this corresponds to the Java event class
+    "actor": "Firefox", // the program that produced the event, here the web browser
+    "id": "f9654c54d7f38acfe179b04de8c0554ea1d6481b", // a unique id, if left empty DiMe will generate a random id
+    "origin": "hp8x-15.cs.helsinki.fi", // typically the host name of the computer where the event was generated
+    "start": "2015-08-11T12:56:53Z", // time stamp when the event was started
+    "type": "http://www.semanticdesktop.org/ontologies/2010/01/25/nuao#UsageEvent" // type using the Semantic Desktop ontology
+    "targettedResource": {  // the contained InformationElement
+        "@type": "Document", // the Java class
+        "id": "d74fa5afb9c04e148fc75a640348f8648c17812b",  // a unique id, if left empty DiMe will generate a random id
+        "isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
+        "mimeType": "text/html", // mime type, optional
+        "plainTextContent": "The revolution has begun...", // the plain text, used for search
+        "title": "Revolution of Knowledge Work | Revolution of Knowledge Work", // title of the document
+        "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Document", // type using the Semantic Desktop ontology
+        "uri": "http://www.reknow.fi/" // the URI of the web page or document
+    },
+}
 ```
 
 # Adding data classes
