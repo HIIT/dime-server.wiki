@@ -18,28 +18,30 @@ when the user closes the same document are represented by the
 # Example
 
 Below is an example of a `DesktopEvent` expressed in JSON with its
-corresponding `Document`. This represents a user having accessed a web
-page, i.e. the document is the web page in this case.
+corresponding `Document`. This example represents a user having accessed a web
+page, i.e. the document is the web page in this case. JSON is the format used for uploading to and
+downloading from DiMe. 
 
-    {
-        "@type": "DesktopEvent",
-        "actor": "Firefox",
-        "id": "f9654c54d7f38acfe179b04de8c0554ea1d6481b",
-        "origin": "hp8x-15.cs.helsinki.fi",
-        "start": "2015-08-11T12:56:53Z",
-        "targettedResource": {
-            "@type": "Document",
-            "id": "d74fa5afb9c04e148fc75a640348f8648c17812b",
-            "isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
-            "mimeType": "text/html; charset=utf-8",
-            "plainTextContent": "The revolution has begun\n\n   We develop better ways to seek the information you need.\n\n   Find out more\n\n ...",
-            "title": "Revolution of Knowledge Work | Revolution of Knowledge Work",
-            "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Document",
-            "uri": "http://www.reknow.fi/"
-        },
-        "type": "http://www.semanticdesktop.org/ontologies/2010/01/25/nuao#UsageEvent"
-    }
-        
+```javascript
+{  
+    "@type": "DesktopEvent", // Here, bla bla  
+    "actor": "Firefox",  
+    "id": "f9654c54d7f38acfe179b04de8c0554ea1d6481b",  
+    "origin": "hp8x-15.cs.helsinki.fi",  
+    "start": "2015-08-11T12:56:53Z",  
+    "targettedResource": {  
+        "@type": "Document",  
+        "id": "d74fa5afb9c04e148fc75a640348f8648c17812b",  
+        "isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",  
+        "mimeType": "text/html; charset=utf-8",  
+        "plainTextContent": "The revolution has begun...",  
+        "title": "Revolution of Knowledge Work | Revolution of Knowledge Work",  
+        "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Document",  
+        "uri": "http://www.reknow.fi/"  
+    },  
+    "type": "http://www.semanticdesktop.org/ontologies/2010/01/25/nuao#UsageEvent"  
+}  
+```
 
 # Adding data classes
 
