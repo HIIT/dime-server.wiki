@@ -4,7 +4,7 @@ The most important parts of the API are:
 
 - [Uploading an event](#upload-event). This is the main way that
   applications and loggers insert time-specific data into DiMe, e.g.
-  "the user has looked at a document", "the users pulse is so-and-so".
+  "the user has looked at a document", "the user's pulse is so-and-so".
   Some events contain linked InformationElements, such as the document
   that was looked at.
 
