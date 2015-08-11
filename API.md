@@ -81,26 +81,17 @@ the authenticated user.
 
 **Authentication:** required
 
-**Returns:** the uploaded JSON object as it was inserted (possibly
-  some fields may be modified or added in the server)
+**Returns:** the uploaded JSON object as it was inserted (some fields,
+  in particular the unique `id`, may be modified or added in the
+  server)
 
 The POST data is the JSON of the event being uploaded. It is important
 that it has a '@type' property that specifies the data type of the
 event, the data type should be one of the event classes in DiMe, which
-can be found in the source directory:
-[`src/main/java/fi/hiit/dime/data`](https://github.com/HIIT/dime-server/tree/master/src/main/java/fi/hiit/dime/data).
-You can also see the class hierarchy from the
-[javadoc page](http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.html)
-(requires HIIT username/password).
+are documented in the separate [DiMe data][dime-data] page.
 
-If you need a new data class, it should be implemented as subclass of
-the existing ones - please discuss it first e.g. in the
-[#dime channel on Slack](https://reknow.slack.com/messages/dime/) or
-send an email to <mats.sjoberg@helsinki.fi>.
-
-
-Here is a quick Python example for a `SearchEvent`, which is sent to
-the `/api/data/searchevent` end point. A
+Here is a Python example for a `SearchEvent`, which is sent to the
+`/api/data/searchevent` end point. A
 [full working example][logger_example] can be found in the git
 repository.
 
@@ -112,9 +103,8 @@ repository.
         'type':     'http://www.hiit.fi/ontologies/dime/#ExampleSearchEvent',
         'start':    '2015-05-08T14:03:42+0300',
         'duration': 0,
+		'query':    'dummy search'
     }
-    
-    payload['query'] = 'dummy search'
     
     requests.post(server_url + '/data/event',
                              data=json.dumps(payload),
@@ -122,8 +112,7 @@ repository.
                              auth=(server_username, server_password),
                              timeout=10)
 
-**TODO** Add an example with an InformationElement embedded.
-
+[dime-data]: https://github.com/HIIT/dime-server/wiki/Data
 
 ### Download data item(s)
 
