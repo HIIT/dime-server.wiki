@@ -67,6 +67,11 @@ Example of response:
 
 ### Upload event
 
+This is the main way that applications and loggers insert
+time-specific data into DiMe, e.g. "the user has looked at a
+document", "the user's pulse is so-and-so". Some events contain linked
+InformationElements, such as the document that was looked at.
+
 To upload an event from a logger to be stored in the DiMe server for
 the authenticated user.
 
