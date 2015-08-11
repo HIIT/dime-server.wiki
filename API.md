@@ -13,7 +13,7 @@ The most important parts of the API are:
   views yesterday, the average pulse between 9 and 10 this morning,
   etc.
 
-- [Text search](#text-search]. Search the user's DiMe for
+- [Text search](#text-search). Search the user's DiMe for
   InformationElement objects that match a given text.
 
 
