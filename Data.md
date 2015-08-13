@@ -45,6 +45,8 @@ application.
 
 All events should preferrably have these.
 
+- `@type`: the Java class, e.g. `SearchEvent`
+
 - `actor`: the program that produced the event, e.g. "Firefox".
 
 - `origin`: typically the host name of the computer where the event
@@ -63,7 +65,8 @@ All events should preferrably have these.
 
 ## SearchEvent
 
-A search event, i.e. the user doing a text query.  In addition to the [[common|Data#common-fields]] fields, a search event has:
+A search event, i.e. the user doing a text query. In addition to the
+[[common|Data#common-fields]] fields, a search event has:
 
 - `query`: the text of the query.
 
@@ -103,6 +106,8 @@ application.
 
 
 ## Common fields
+
+- `@type`: the Java class, e.g. `Document`
 
 - `uri`: URI of the information element, e.g. path on computer or web
   URL.
