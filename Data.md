@@ -15,6 +15,8 @@ looked at. These objects, which can appear in several events, e.g.
 when the user closes the same document are represented by the
 `InformationElement` class and its subclasses.
 
+[[images/events.png]]
+
 # Example
 
 Below is an example of a `DesktopEvent` with its corresponding
