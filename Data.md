@@ -27,7 +27,7 @@ can also view the class hierarchy from the [JavaDoc page][javadoc]
 (requires a HIIT username that is member of the reknow group).
 
 
-# Concrete events
+# Events
 
 The actual event uploaded to DiMe needs to be one of the concrete
 subclasses of the `Event` class, which represent different types of
@@ -86,6 +86,44 @@ document as relevant.
   the document that we are giving feedback to.
 
 - `value`: the feedback value, e.g. the relevance of the document.
+
+
+# Information elements
+
+Many events refer to information elements, such as the document that
+was opened. The actual information elements uploaded to DiMe
+(typically as part of the event upload) are represented by the
+subclasses of the `InformationElement` class.
+
+All information element subclasses are ultimately documented in the
+[JavaDoc page][javadoc], but below some of the most important ones are
+described together with the most important fields needed. Almost all
+fields can be left empty if they do not make sense for the particular
+application.
+
+
+## Common fields
+
+- `uri`: URI of the information element, e.g. path on computer or web
+  URL.
+
+- `plainTextContent`: plain text content of the information element.
+  This is indexed for text search.
+
+- `isStoredAs`: form of storage according to the Semantic Desktop
+  ontology: <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo>
+
+- `type`: detailed data type according to the Semantic Desktop
+  ontology: <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo>
+
+
+## Document
+
+- `mimeType`: mime type of the document, see:
+  <https://en.wikipedia.org/wiki/MIME#Content-Type>
+
+- `title`: the title of the document.
+
 
 # Example
 
