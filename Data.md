@@ -19,7 +19,7 @@ document.
 [[images/events.png]]
 
 An event is uploaded to DiMe encoded as a JSON object using the
-[uploading API](https://github.com/HIIT/dime-server/wiki/API#upload-event).
+[[uploading API|API#upload-event]].
 
 The DiMe data model is implemented as a set of Java classes in the
 source directory: [`src/main/java/fi/hiit/dime/data`][dime-data]. You
@@ -63,7 +63,7 @@ All events should preferrably have these.
 
 ## SearchEvent
 
-A search event, i.e. the user doing a text query.
+A search event, i.e. the user doing a text query.  In addition to the [[common|Data#common-fields]] fields, a search event has:
 
 - `query`: the text of the query.
 
