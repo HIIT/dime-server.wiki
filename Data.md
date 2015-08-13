@@ -18,9 +18,12 @@ document.
 
 [[images/events.png]]
 
+An event is uploaded to DiMe encoded as a JSON object using the
+[uploading API](https://github.com/HIIT/dime-server/wiki/API#upload-event).
+
 The DiMe data model is implemented as a set of Java classes in the
 source directory: [`src/main/java/fi/hiit/dime/data`][dime-data]. You
-can also view the class hierarchy from the [javadoc page][javadoc]
+can also view the class hierarchy from the [JavaDoc page][javadoc]
 (requires a HIIT username that is member of the reknow group).
 
 
@@ -29,10 +32,60 @@ can also view the class hierarchy from the [javadoc page][javadoc]
 The actual event uploaded to DiMe needs to be one of the concrete
 subclasses of the `Event` class, which represent different types of
 events. To see the full list of currently implemented events check the
-[javadoc page][javadoc]. New classes can be added as needed.
+[JavaDoc page][javadoc]. New classes can be added as needed.
 
-An event is uploaded to DiMe encoded as JSON using the
-[uploading API](https://github.com/HIIT/dime-server/wiki/API#upload-event).
+All event subclasses are ultimately documented in the
+[JavaDoc page][javadoc], but below some of the most important ones are
+described together with the most important fields needed. Almost all
+fields can be left empty if they do not make sense for the particular
+application.
+
+
+## Common fields
+
+All events should preferrably have these.
+
+- `actor`: the program that produced the event, e.g. "Firefox".
+
+- `origin`: typically the host name of the computer where the event
+  was generated.
+
+- `type`: detailed type of event, using the Semantic Desktop ontology,
+  see: <http://www.semanticdesktop.org/ontologies/2010/01/25/nuao>
+
+- `start`: time stamp when the event was started.
+
+- `end`: time stamp when the event ended - DiMe can fill this if
+  duration was supplied.
+
+- `duration`: duration of event in seconds - DiMe can fill this if end
+  time was supplied.
+
+## SearchEvent
+
+A search event, i.e. the user doing a text query.
+
+- `query`: the text of the query.
+
+## DesktopEvent
+
+A desktop event, such as opening a document in the computer graphical environment.
+
+- `targettedResource`: the InformationElement object that is targetted
+  by this event.
+
+## FeedbackEvent
+
+An event representing an explicit feedback by the user, e.g. ranking a
+document as relevant.
+
+- `targettedResource`: the InformationElement object that is targetted
+  by this event.
+
+- `relatedEvent`: a related event, e.g the SearchEvent that introduced
+  the document that we are giving feedback to.
+
+- `value`: the feedback value, e.g. the relevance of the document.
 
 # Example
 
