@@ -1,10 +1,6 @@
-The DiMe data model is represented by the `DiMeData` class and its
-subclasses in the Java source code. These can be found in the source
-directory: [`src/main/java/fi/hiit/dime/data`][dime-data]. You can
-also see the class hierarchy from the [javadoc page][javadoc]
-(requires a HIIT username that is member of the reknow group).
+# Overview
 
-DiMe is centered around loggers inputting events, represented by the
+DiMe is centered around loggers uploading events, represented by the
 `Event` class and its subclasses. For example an event could be:
 
 - *the user has looked at a PDF document*
@@ -16,11 +12,27 @@ when the user closes the same document are represented by the
 `InformationElement` class and its subclasses.
 
 The image below illustrates several events being uploaded over time.
-Some refer to `InformationElement`s, many events may naturally refer
-to the same `InformationElement`, e.g. opening and closing the same
+Some refer to information elements, many events may naturally refer to
+the same information element, e.g. opening and closing the same
 document.
 
 [[images/events.png]]
+
+The DiMe data model is implemented as a set of Java classes in the
+source directory: [`src/main/java/fi/hiit/dime/data`][dime-data]. You
+can also view the class hierarchy from the [javadoc page][javadoc]
+(requires a HIIT username that is member of the reknow group).
+
+
+# Concrete events
+
+The actual event uploaded to DiMe needs to be one of the concrete
+subclasses of the `Event` class, which represent different types of
+events. To see the full list of currently implemented events check the
+[javadoc page][javadoc]. New classes can be added as needed.
+
+An event is uploaded to DiMe encoded as JSON using the
+[uploading API](https://github.com/HIIT/dime-server/wiki/API#upload-event).
 
 # Example
 
