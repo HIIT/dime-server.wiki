@@ -96,22 +96,24 @@ Here is a Python example for a `SearchEvent`, which is sent to the
 [full working example][logger_example] can be found in the git
 repository.
 
-    # Set all the standard event fields
-    payload = {
-	    '@type':    'SearchEvent'
-        'actor':    'logger-example',
-        'origin':   'my_machine.hiit.fi',
-        'type':     'http://www.hiit.fi/ontologies/dime/#ExampleSearchEvent',
-        'start':    '2015-05-08T14:03:42+0300',
-        'duration': 0,
-		'query':    'dummy search'
-    }
-    
-    requests.post(server_url + '/data/event',
-                             data=json.dumps(payload),
-                             headers={'content-type': 'application/json'},
-                             auth=(server_username, server_password),
-                             timeout=10)
+```python
+# Set all the standard event fields
+payload = {
+    '@type':    'SearchEvent'
+    'actor':    'logger-example',
+    'origin':   'my_machine.hiit.fi',
+    'type':     'http://www.hiit.fi/ontologies/dime/#ExampleSearchEvent',
+    'start':    '2015-05-08T14:03:42+0300',
+    'duration': 0,
+	'query':    'dummy search'
+}
+
+requests.post(server_url + '/data/event',
+                         data=json.dumps(payload),
+                         headers={'content-type': 'application/json'},
+                         auth=(server_username, server_password),
+                         timeout=10)
+```
 
 [dime-data]: https://github.com/HIIT/dime-server/wiki/Data
 
@@ -130,15 +132,17 @@ Currently we only have implemented a simple method that dumps every `Information
 Here is a quick Python example. A [full working example][getall_example] can be found in
 the git repository.
 
-    r = requests.get(server_url + '/data/informationelement',
-                     headers={'content-type': 'application/json'},
-                     auth=(server_username, server_password),
-                     timeout=10)
-    data = r.json()
+```python
+r = requests.get(server_url + '/data/informationelement',
+                 headers={'content-type': 'application/json'},
+                 auth=(server_username, server_password),
+                 timeout=10)
+data = r.json()
 
-    # loop through each returned InformationElement and print their URI
-    for elem in data:
-      print(elem['uri'])
+# loop through each returned InformationElement and print their URI
+for elem in data:
+  print(elem['uri'])
+```
 
 ### Text search
 
@@ -161,48 +165,51 @@ Here is a quick Python example which performs a text search for the
 word "dime". A [full working example][search_example] can be found in
 the git repository.
 
+```python
     r = requests.get(server_url + '/search?query=dime',
                      headers={'content-type': 'application/json'},
                      auth=(server_username, server_password),
                      timeout=10)
+```
 
 Example of returned JSON:
 
-    [
-      {
-        "plainTextContent": "Some text content\n",
-        "user": {
-          "id": "5524d8ede4b06e42cc0e0aca",
-          "role": "USER",
-          "username": "testuser"
-        },
-        "uri": "file:///home/testuser/some_file.txt",
-        "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
-        "mimeType": "text/plain",
-        "timeCreated": 1430142736819,
-        "id": "d8b5b874e4bae5a6f6260e1042281e91c69d305e",
-        "timeModified": 1430142736819,
-        "score": 0.75627613,
-        "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
-      },
-      {
-        "plainTextContent": "Some other text content",
-        "user": {
-          "id": "5524d8ede4b06e42cc0e0aca",
-          "role": "USER",
-          "username": "testuser"
-        },
-        "uri": "file:///home/testuser/another_file.txt",
-        "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
-        "mimeType": "text/plain",
-        "timeCreated": 1430142737246,
-        "id": "99db4832be27cff6b08a1f91afbf0401cad49d15",
-        "timeModified": 1430142737246,
-        "score": 0.75342464,
-        "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
-      }
-    ]
-
+```javascript
+[
+  {
+    "plainTextContent": "Some text content\n",
+    "user": {
+      "id": "5524d8ede4b06e42cc0e0aca",
+      "role": "USER",
+      "username": "testuser"
+    },
+    "uri": "file:///home/testuser/some_file.txt",
+    "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
+    "mimeType": "text/plain",
+    "timeCreated": 1430142736819,
+    "id": "d8b5b874e4bae5a6f6260e1042281e91c69d305e",
+    "timeModified": 1430142736819,
+    "score": 0.75627613,
+    "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
+  },
+  {
+    "plainTextContent": "Some other text content",
+    "user": {
+      "id": "5524d8ede4b06e42cc0e0aca",
+      "role": "USER",
+      "username": "testuser"
+    },
+    "uri": "file:///home/testuser/another_file.txt",
+    "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
+    "mimeType": "text/plain",
+    "timeCreated": 1430142737246,
+    "id": "99db4832be27cff6b08a1f91afbf0401cad49d15",
+    "timeModified": 1430142737246,
+    "score": 0.75342464,
+    "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
+  }
+]
+```
 
 
 ### Fetch an answer
