@@ -15,6 +15,11 @@ looked at. These objects, which can appear in several events, e.g.
 when the user closes the same document are represented by the
 `InformationElement` class and its subclasses.
 
+The image below illustrates several events being uploaded over time.
+Some refer to `InformationElement`s, many events may naturally refer
+to the same `InformationElement`, e.g. opening and closing the same
+document.
+
 [[images/events.png]]
 
 # Example
