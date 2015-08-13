@@ -60,7 +60,7 @@ Python example (using the [requests library](http://docs.python-requests.org/en/
 
 Example of response:
 
-```javascript
+```json
 {
   "message": "pong"
 }
@@ -174,7 +174,7 @@ the git repository.
 
 Example of returned JSON:
 
-```javascript
+```json
 [
   {
     "plainTextContent": "Some text content\n",
