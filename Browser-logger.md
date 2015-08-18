@@ -4,8 +4,8 @@ Installing the Browser logger on Windows
 ========================================
 
 This document describes the installation of the cross-platform browser
-history logger for Windows.  It is also possible to install the logger
-on Linux and OS X, but there are also platform-specific desktop
+history logger for Windows, OS X, or Linux.  Note however that
+on Linux and OS X there are also platform-specific desktop
 loggers for these platforms that include browser logging:
 
 - [Linux desktop logger](https://github.com/HIIT/dime-server/wiki/Linux-desktop)
@@ -19,19 +19,21 @@ The logger is located at `DIMEROOT/loggers/desktop`.
 Required software
 -----------------
 
-### Python
+### Windows
+
+#### Python
 
 Download latest Python 2 release from
 https://www.python.org/downloads/windows/ and install it to the
 default location `C:\Python27`.
 
-### Required Python modules
+#### Required Python modules
 
 The following Python modules are required:
 
 * requests: `c:\Python27\scripts\pip install requests`
 
-### Lynx
+#### Lynx
 
 Download Lynx *(Latest built with curses (not color-style))* from
 http://invisible-island.net/lynx and install it to the default
@@ -41,6 +43,10 @@ Test running Lynx.  If an error message appears about missing `.dll`
 libraries, install *Win32 OpenSSL Light* from
 http://slproweb.com/products/Win32OpenSSL.html .  During the
 installation, copy the OpenSSL libraries to the system directory.
+
+### OS X
+
+### Linux
 
 Configuration
 -------------
