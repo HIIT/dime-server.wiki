@@ -19,6 +19,8 @@ The logger is located at `DIMEROOT/loggers/desktop`.
 Required software
 -----------------
 
+The following software is needed: Python 2.7, `requests` module for Python, and Lynx.
+
 ### Windows
 
 #### Python
