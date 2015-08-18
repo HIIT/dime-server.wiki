@@ -118,6 +118,10 @@ Startup
 
 The logger can be started with:
 
+### Windows
+
 	C:\Python27\python.exe browser2dime.py
 
+### OS X & Linux
 
+        ./browser2dime.py
