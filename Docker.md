@@ -26,8 +26,8 @@ docker build -t dime-server .
 
 # Run the image
 
-Replace the `~/dime-db` path below with whatever you used when you created the directory.
+Replace the `~/dime-db` path below with whatever you used when you created the directory above.
 
 ```bash
-docker run -it -p 8080:8080 -v '~/dime-db:/var/lib/mongodb' dime-server
+docker run -it -p 8080:8080 -v ~/dime-db:/var/lib/mongodb dime-server
 ```
