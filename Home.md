@@ -1,6 +1,7 @@
 This is documentation for DiMe server.
 
 - [Installation (README)](https://github.com/HIIT/dime-server/blob/master/README.md)
+- Alternative [installation via Docker](https://github.com/HIIT/dime-server/wiki/Docker)
 - [API](https://github.com/HIIT/dime-server/wiki/API)
 - [Data](https://github.com/HIIT/dime-server/wiki/Data)
 - [Development](https://github.com/HIIT/dime-server/wiki/Development)
