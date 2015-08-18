@@ -1,7 +1,7 @@
 
 
-Installing the Browser logger on Windows
-========================================
+Installing the Browser logger
+=============================
 
 This document describes the installation of the cross-platform browser
 history logger for Windows, OS X, or Linux.  Note however that
