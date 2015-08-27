@@ -8,26 +8,16 @@ First, you need to install [Docker](https://www.docker.com/). In Debian or Ubunt
 sudo apt-get install docker
 ```
 
-# Create database directory
-
-Second, you need to create a directory to store the database if you want to have a persistent session (i.e. to have the same database, even though you stop and restart the Docker image). You can change the path to anything you wish to use. The `chmod 777` is due to the fact that I haven't yet figured out how to map the Docker users to the host system's users. You can restrict access to `770` after the first run if you are worried.
+# Create docker image
 
 ```bash
-mkdir ~/dime-db
-chmod 777 ~/dime-db
+make docker
 ```
 
-# Build the image
+# Run docker image
 
 ```bash
-make
-docker build -t dime-server .
+make runDocker
 ```
 
-# Run the image
-
-Replace the `~/dime-db` path below with whatever you used when you created the directory above.
-
-```bash
-docker run -it -p 8080:8080 -v ~/dime-db:/var/lib/mongodb dime-server
-```
+**NOTE:** This will create a directory to store the database in order to have a persistent session (i.e. to have the same database, even though you stop and restart the Docker image). You can change the path to anything you wish to use (by editing the `Makefile`). The `chmod 777` is due to the fact that I haven't yet figured out how to map the Docker users to the host system's users. You can restrict access to `770` after the first run if you are worried.
