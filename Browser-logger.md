@@ -19,7 +19,7 @@ The logger is located at `DIMEROOT/loggers/desktop`.
 Required software
 -----------------
 
-The following software is needed: Python 2.7, `requests` module for Python, and Lynx.
+The following software is needed: Python 2.7, `requests` and `Beautiful Soup` modules for Python, and Lynx.
 
 ### Windows
 
@@ -34,6 +34,7 @@ default location `C:\Python27`.
 The following Python modules are required:
 
 * requests: `c:\Python27\scripts\pip install requests`
+* Beautiful Soup
 
 #### Lynx
 
@@ -50,11 +51,9 @@ installation, copy the OpenSSL libraries to the system directory.
 
 It is currently recommended to use MacPorts to install the necessary components.  Homebrew and separate installs are also possible.
 
-#### MacPorts:
+#### MacPorts
 
     sudo port install lynx py27-requests py27-beautifulsoup
-
-### Linux
 
 Configuration
 -------------
