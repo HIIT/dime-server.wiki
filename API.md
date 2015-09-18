@@ -8,6 +8,10 @@ The most important parts of the API are:
   Some events contain linked InformationElements, such as the document
   that was looked at.
 
+- [Get a single event](#get-event) or
+  [single information element](#get-information-element). This is how
+  to access a single object uploaded to DiMe previously.
+
 - [Fetch an answer](#fetch-an-answer). Retrieve an answer (feature)
   calculated from the uploaded data. Such as the number of documents
   views yesterday, the average pulse between 9 and 10 this morning,
@@ -139,9 +143,46 @@ objects themselves are given as JSON exactly as described
 [above in the section about uploading single events](#upload-events).
 
 
+### Get event
+
+Get a single event based on the DiMe id.
+
+**Endpoint:** `/data/event/{id}`
+
+**Method:** GET
+
+**Authentication:** required
+
+**Returns:** The `Event` object with the corresponding id.
+
+Here is a Python example.
+
+```python
+r = requests.get(server_url + '/data/event/' + id,
+                 headers={'content-type': 'application/json'},
+                 auth=(server_username, server_password),
+                 timeout=10)
+data = r.json()
+```
+
+
+### Get information element
+
+Get a single information element based on the DiMe id.
+
+**Endpoint:** `/data/informationelement/{id}`
+
+**Method:** GET
+
+**Authentication:** required
+
+**Returns:** The `InformationElement` object with the corresponding id.
+
+
 ### Download data item(s)
 
-Currently we only have implemented a simple method that dumps every `InformationElement` from DiMe.
+If you need to download all data items from DiMe. This method dumps
+every `InformationElement` from DiMe.
 
 **Endpoint:** `/data/informationelement`
 
