@@ -68,13 +68,13 @@ Example of response:
 
 ### Upload event
 
+To upload an event from a logger to be stored in the DiMe server for
+the authenticated user.
+
 This is the main way that applications and loggers insert
 time-specific data into DiMe, e.g. "the user has looked at a
 document", "the user's pulse is so-and-so". Some events contain linked
 InformationElements, such as the document that was looked at.
-
-To upload an event from a logger to be stored in the DiMe server for
-the authenticated user.
 
 **Endpoint:** `/data/event`
 
@@ -116,6 +116,28 @@ requests.post(server_url + '/data/event',
 ```
 
 [dime-data]: https://github.com/HIIT/dime-server/wiki/Data
+
+### Upload many events at once
+
+In some situations you may need to upload many events at once, for
+example if your application generates several events per second it
+doesn't make sense to establish a new HTTP connection every time.
+
+To upload an event from a logger to be stored in the DiMe server for
+the authenticated user.
+
+**Endpoint:** `/data/events`
+
+**Method:** POST
+
+**Authentication:** required
+
+**Returns:** the uploaded JSON objects in an array
+
+The POST data is a JSON array of events objects being uploaded. The
+objects themselves are given as JSON exactly as described
+[above in the section about uploading single events](#upload-events).
+
 
 ### Download data item(s)
 
