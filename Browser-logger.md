@@ -48,6 +48,12 @@ installation, copy the OpenSSL libraries to the system directory.
 
 ### OS X
 
+It is currently recommended to use MacPorts to install the necessary components.  Homebrew and separate installs are also possible.
+
+#### MacPorts:
+
+    sudo port install lynx py27-requests py27-beautifulsoup
+
 ### Linux
 
 Configuration
