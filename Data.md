@@ -63,6 +63,9 @@ All events should preferrably have these.
 - `duration`: duration of event in seconds - DiMe can fill this if end
   time was supplied.
 
+- `tags`: list of free form tag names - can be used for application
+  specific purposes
+
 ## SearchEvent
 
 A search event, i.e. the user doing a text query. In addition to the
@@ -120,6 +123,9 @@ application.
 
 - `type`: detailed data type according to the Semantic Desktop
   ontology: <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo>
+
+- `tags`: list of free form tag names - can be used for application
+  specific purposes
 
 
 ## Document
