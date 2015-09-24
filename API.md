@@ -172,8 +172,7 @@ data = r.json()
 
 ### Get multiple events by filtering
 
-Get multiple events based on simple filtering. Currently returns a
-maximum of 100 results (this can be changed later).
+Get multiple events based on simple filtering.
 
 **Endpoint:** `/data/events`
 
@@ -212,8 +211,7 @@ Get a single information element based on the DiMe id.
 
 ### Get multiple information elements by filtering
 
-Get multiple information elements based on simple filtering. Currently
-returns a maximum of 100 results (this can be changed later).
+Get multiple information elements based on simple filtering.
 
 **Endpoint:** `/data/informationelements`
 
