@@ -8,6 +8,8 @@ The most important parts of the API are:
   Some events contain linked InformationElements, such as the document
   that was looked at.
 
+- [Uploading an information element](#upload-information-element). In some cases there is not associated event, e.g. you simply want to import your documents into DiMe. Then you can upload the InformationElements directly.
+
 - [Get a single event](#get-a-single-event) or
   [single information element](#get-information-element). This is how
   to access a single object uploaded to DiMe previously.
@@ -147,6 +149,42 @@ The POST data is a JSON array of events objects being uploaded. The
 objects themselves are given as JSON exactly as described
 [above in the section about uploading single events](#upload-events).
 
+### Upload information element
+
+To directly upload an information element to be stored in the DiMe server for
+the authenticated user.
+
+**Endpoint:** `/data/informationelement`
+
+**Method:** POST
+
+**Authentication:** required
+
+**Returns:** the uploaded JSON object as it was inserted (some fields,
+  in particular the unique `id`, may be modified or added in the
+  server)
+
+The POST data is the JSON of the information element being uploaded. It is important
+that it has a '@type' property that specifies the data type of the
+element, the data type should be one of the information element classes in DiMe, which
+are documented in the separate [DiMe data][dime-data] page.
+
+### Upload many information elements at once
+
+To upload several information elements at once, to be stored in the DiMe server for
+the authenticated user.
+
+**Endpoint:** `/data/informationelements`
+
+**Method:** POST
+
+**Authentication:** required
+
+**Returns:** the uploaded JSON objects in an array
+
+The POST data is a JSON array of information element objects being uploaded. The
+objects themselves are given as JSON exactly as described
+[above in the section about uploading single elements](#upload-information-element).
 
 ### Get a single event
 
