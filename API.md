@@ -224,6 +224,8 @@ Get multiple events based on simple filtering.
 
 **Endpoint:** `/data/events`
 
+**Method:** GET
+
 **Parameters:**
 
 Optional parameters for filtering: (Time-based filtering hasn't been
@@ -231,8 +233,6 @@ implemented yet.)
 
 * `actor`, `origin`, `type`: exact text matching, e.g. `actor=Firefox`
 * `tag`: exact tag matching (just one tag needs to match)
-
-**Method:** GET
 
 **Authentication:** required
 
@@ -291,6 +291,12 @@ DiMe backend.
 **Endpoint:** `/search?query=<QUERY TEXT>`
 
 **Method:** GET
+
+**Parameters:**
+
+Optional parameters:
+
+* `limit`: limit the number of results
 
 **Authentication:** required
 
@@ -354,13 +360,24 @@ Perform a text search on existing `Event`s in the DiMe. Most events do
 not contain any text content by themselves, and for these the search
 is actually performed against the `InformationElement` objects they
 are linked to. For example if a document matches the search, all the
-events which refer to the object are returned.
+events which refer to the object are returned. The search is performed
+using Lucene in the DiMe backend.
 
-The search is performed using Lucene in the DiMe backend.
+The end point returns a JSON list of `Event` objects with their linked
+`InformationElement` object included. **Note:** since the
+`InformationElement`s may be repeated several times in the results and
+their text content very long, their `plainTextContent` field has been
+removed. (It can be fetched separately by id.)
 
 **Endpoint:** `/eventsearch?query=<QUERY TEXT>`
 
 **Method:** GET
+
+**Parameters:**
+
+Optional parameters:
+
+* `limit`: limit the number of results
 
 **Authentication:** required
 

@@ -19,7 +19,9 @@ document.
 [[images/events.png]]
 
 An event is uploaded to DiMe encoded as a JSON object using the
-[[uploading API|API#upload-event]].
+[[uploading API|API#upload-event]]. It is also possible to upload
+information elements directly, although that is considered a less
+common use case.
 
 The DiMe data model is implemented as a set of Java classes in the
 source directory: [`src/main/java/fi/hiit/dime/data`][dime-data]. You
@@ -43,19 +45,22 @@ application.
 
 ## Common fields
 
-All events should preferrably have these.
+All events have these fields:
 
-- `@type`: the Java class, e.g. `SearchEvent`
+- `@type`: the Java class, e.g. `SearchEvent`, this is a **mandatory field**,
 
-- `actor`: the program that produced the event, e.g. "Firefox".
+- `actor`: the program that produced the event, e.g. "Firefox". This
+  is a *highly recommended* field,
 
 - `origin`: typically the host name of the computer where the event
-  was generated.
+  was generated. This is a *highly recommended*,
 
 - `type`: detailed type of event, using the Semantic Desktop ontology,
-  see: <http://www.semanticdesktop.org/ontologies/2010/01/25/nuao>
+  see: <http://www.semanticdesktop.org/ontologies/2010/01/25/nuao>.
+  This is a *highly recommended*.
 
-- `start`: time stamp when the event was started.
+- `start`: time stamp when the event was started. This is a *highly
+  recommended field*.
 
 - `end`: time stamp when the event ended - DiMe can fill this if
   duration was supplied.
@@ -110,13 +115,15 @@ application.
 
 ## Common fields
 
-- `@type`: the Java class, e.g. `Document`
+- `@type`: the Java class, e.g. `Document`, this is a **mandatory field**.
 
 - `uri`: URI of the information element, e.g. path on computer or web
-  URL.
+  URL. Either `uri` or `plainTextContent` are **mandatory** for
+  information elements.
 
 - `plainTextContent`: plain text content of the information element.
-  This is indexed for text search.
+  This is indexed for text search. Either `uri` or `plainTextContent`
+  are **mandatory** for information elements.
 
 - `isStoredAs`: form of storage according to the Semantic Desktop
   ontology: <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo>
@@ -185,13 +192,27 @@ are explained below in the comments.
 
 # Adding data classes
 
-If you need a new data class, it should be implemented as subclass of
-the existing ones - please discuss it first e.g. in
+If you need a new data class, it should be implemented as a subclass
+of the existing ones. It is probably easiest to take a look at the
+[current class structure][javadoc], and the [implementation of the
+existing classes][data-data].
 
-- the [#dime channel on Slack](https://reknow.slack.com/messages/dime/), or
-- open an issue in the [issue tracker][issues], or
-- send an email to <mats.sjoberg@helsinki.fi>.
+A few things need to be taken into account since we are using an SQL
+database backend and we are using [hibernate](http://hibernate.org/)
+as the persistence framework:
 
-[issues]: https://github.com/HIIT/dime-server/issues
+- you need to add some annotations to certain types of data object
+  members:
+
+- Collections of simple objects need to be annotated with
+  [@ElementCollection](https://en.wikibooks.org/wiki/Java_Persistence/ElementCollection).
+  For example:
+
+```java
+      @ElementCollection(targetClass = String.class)
+      public Set<String> tags;
+```
+
 [dime-data]: https://github.com/HIIT/dime-server/tree/master/src/main/java/fi/hiit/dime/data
-[javadoc]: http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.html
+[javadoc]: http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.htm
+
