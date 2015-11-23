@@ -1,7 +1,7 @@
 If you need a new data class, it should be implemented as a subclass
 of the existing ones. It is probably easiest to take a look at the
 [current class structure][javadoc], and the [implementation of the
-existing classes][data-data].
+existing classes][dime-data].
 
 A few things need to be taken into account since we are using an SQL
 database backend and we are using [hibernate](http://hibernate.org/)
@@ -77,4 +77,4 @@ After running `make updateSchema` these lines have been added to the end of the 
 This XML change should be commited to the git repository together with the corresponding Java file change.
 
 [dime-data]: https://github.com/HIIT/dime-server/tree/master/src/main/java/fi/hiit/dime/data
-[javadoc]: http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.htm
+[javadoc]: http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.html
