@@ -16,5 +16,6 @@ This is documentation for DiMe server.
 
 - [Linux desktop logger](https://github.com/HIIT/dime-server/wiki/Linux-desktop)
 - [Mac desktop logger](https://github.com/HIIT/dime-server/wiki/Mac-desktop)
+- Alternative Mac desktop logger: [JustUsed](https://github.com/hiit/justused)
 - [Cross-platform browser logger](https://github.com/HIIT/dime-server/wiki/Browser-logger)
 - [Linux/Mac keyloggers](https://github.com/HIIT/dime-server/wiki/Linux-Keylogger)
