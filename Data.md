@@ -199,19 +199,52 @@ existing classes][data-data].
 
 A few things need to be taken into account since we are using an SQL
 database backend and we are using [hibernate](http://hibernate.org/)
-as the persistence framework:
+as the persistence framework. These are mentioned briefly below.
 
-- you need to add some annotations to certain types of data object
-  members:
+## Persistence annotations
 
-- Collections of simple objects need to be annotated with
-  [@ElementCollection](https://en.wikibooks.org/wiki/Java_Persistence/ElementCollection).
+You need to add some annotations to certain types of data object members.
+
+- Text strings which may contain arbitrarily long strings supplied by the user should be defined as "longtext".  The default string definition may be limited to only 255 characters (depending a bit on the SQL database used. For example:
+
+```java
+    @Column(columnDefinition="longtext")
+    public String plainTextContent;
+```
+
+- Simple self-defined objects can be embedded if they don't require their own table in the database, i.e. they are intrinsically part of the main object and should not be accessible on their own. For this use the 
+[@Embedded](http://docs.oracle.com/javaee/6/api/javax/persistence/Embedded.html) annotation.  The class itself needs to be tagged as [@Embeddable](http://docs.oracle.com/javaee/6/api/javax/persistence/Embeddable.html). For example:
+
+```java
+    @Embedded
+    public Location location;
+```
+
+- Collections of simple (embeddable) objects need to be annotated with
+  [@ElementCollection](http://docs.oracle.com/javaee/6/api/javax/persistence/ElementCollection.html).
   For example:
 
 ```java
       @ElementCollection(targetClass = String.class)
       public Set<String> tags;
 ```
+
+- Unidirectional many-to-one relationships, e.g. an event may have a link to a single information element, but many events may point to the same information element.  It is called unidirectional if the information is only stored in the "many" end using the [@ManyToOne](http://docs.oracle.com/javaee/6/api/javax/persistence/ManyToOne.html) annotation. For example:
+
+```java
+    @ManyToOne(fetch = FetchType.EAGER, cascade=CascadeType.ALL)
+    @JoinColumn(name = "resource_id")
+    public InformationElement targettedResource;
+```
+
+- Unidirectional one-to-many relationship. Use the [@OneToMany](http://docs.oracle.com/javaee/6/api/javax/persistence/OneToMany.html) annotations.  E.g. a message may have many attachments:
+
+```java
+    @OneToMany(cascade=CascadeType.ALL)
+    @JoinColumn(name="message_id", referencedColumnName="id")
+    public List<InformationElement> attachments;
+```
+
 
 [dime-data]: https://github.com/HIIT/dime-server/tree/master/src/main/java/fi/hiit/dime/data
 [javadoc]: http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.htm
