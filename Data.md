@@ -28,6 +28,9 @@ source directory: [`src/main/java/fi/hiit/dime/data`][dime-data]. You
 can also view the class hierarchy from the [JavaDoc page][javadoc]
 (requires a HIIT username that is member of the reknow group).
 
+If you need to add new data objects for your logger or application 
+please read the page on 
+["Adding new data classes"](https://github.com/HIIT/dime-server/wiki/Adding-new-data-classes).
 
 # Events
 
