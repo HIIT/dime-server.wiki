@@ -7,6 +7,10 @@ A few things need to be taken into account since we are using an SQL
 database backend and we are using [hibernate](http://hibernate.org/)
 as the persistence framework. These are mentioned briefly below.
 
+# Use classes instead of primitive types
+
+Instead of primitive types like `long`, `double` and so on, use the corresponding classes instead, e.g. `Long` and `Double`.  The reason is that they have to be possible to set to null in the SQL table for objects not part of the particular sub class. (They are all in the same big table in the database.)
+
 # Persistence annotations
 
 You need to add some annotations to certain types of data object members.
