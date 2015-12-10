@@ -13,6 +13,7 @@ This is documentation for DiMe server.
 
 # Development
 
+- [Development overview](https://github.com/HIIT/dime-server/wiki/Development), e.g. running tests and directory structure
 - [Adding new data classes](https://github.com/HIIT/dime-server/wiki/Adding-new-data-classes)
 
 # Loggers
