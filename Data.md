@@ -32,6 +32,24 @@ If you need to add new data objects for your logger or application
 please read the page on 
 ["Adding new data classes"](https://github.com/HIIT/dime-server/wiki/Adding-new-data-classes).
 
+# Common fields
+
+In DiMe both `Event` and `InformationElement` derive from a common super-class: `DiMeData`,
+which causes them to share a set of fundamental common fields:
+
+- `@type`: the Java class, e.g. `SearchEvent`, this is a **mandatory field**,
+
+- `id`: this is an internal ID given by the DiMe server, and should **not** 
+be specified by the logger unless you want to replace an existing item (of the same
+exact class). Typically
+when you upload an item, DiMe will respond with the same item with the `id` field
+filled in,
+
+- `appId`: this is an optional ID string field that can be used by the application
+or logger. The value can be any unique text string, and is entirely up to the application
+developer, but make sure it is unique. If you upload another object with the same appId 
+later (for the same user) it will replace the old one (as long as it is of the same exact class)
+
 # Events
 
 The actual event uploaded to DiMe needs to be one of the concrete
@@ -49,8 +67,6 @@ application.
 ## Common fields
 
 All events have these fields:
-
-- `@type`: the Java class, e.g. `SearchEvent`, this is a **mandatory field**,
 
 - `actor`: the program that produced the event, e.g. "Firefox". This
   is a *highly recommended* field,
@@ -117,8 +133,6 @@ application.
 
 
 ## Common fields
-
-- `@type`: the Java class, e.g. `Document`, this is a **mandatory field**.
 
 - `uri`: URI of the information element, e.g. path on computer or web
   URL. Either `uri` or `plainTextContent` are **mandatory** for
