@@ -178,7 +178,7 @@ are explained below in the comments.
     // the program that produced the event, here the web browser
     "actor": "Firefox", 
 	// a unique id, if left empty DiMe will generate a random id
-	"id": "f9654c54d7f38acfe179b04de8c0554ea1d6481b", 
+	"appId": "f9654c54d7f38acfe179b04de8c0554ea1d6481b", 
 	// typically the host name of the computer where the event was generated
 	"origin": "hp8x-15.cs.helsinki.fi", 
 	// time stamp when the event was started
@@ -190,7 +190,7 @@ are explained below in the comments.
 	    // the Java class
 	    "@type": "Document", 
 		// a unique id, if left empty DiMe will generate a random id
-		"id": "d74fa5afb9c04e148fc75a640348f8648c17812b",  
+		"appId": "d74fa5afb9c04e148fc75a640348f8648c17812b",  
 		// 
 		"isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
 		// mime type, optional
