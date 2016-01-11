@@ -297,7 +297,7 @@ DiMe backend.
 Optional parameters:
 
 * `limit`: limit the number of results
-* `include_terms`: set to "true" in order to include indexing terms
+* `includeTerms`: set to "true" in order to include indexing terms
 
 **Authentication:** required
 
@@ -383,6 +383,7 @@ removed. (It can be fetched separately by id.)
 Optional parameters:
 
 * `limit`: limit the number of results
+* `includeTerms`: set to "true" in order to include indexing terms
 
 **Authentication:** required
 
