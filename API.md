@@ -386,10 +386,7 @@ Optional parameters:
 
 **Authentication:** required
 
-**Returns:** A list of `Event` objects together with a score
-  indicating the relevance of the object to the search query. The list
-  is sorted by this score, descending.
-
+**Returns:** The same format as for the `InformationElement` search.
 
 
 ### Fetch an answer
