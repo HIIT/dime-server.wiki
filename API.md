@@ -297,12 +297,14 @@ DiMe backend.
 Optional parameters:
 
 * `limit`: limit the number of results
+* `include_terms`: set to "true" in order to include indexing terms
 
 **Authentication:** required
 
-**Returns:** A list of `InformationElement` objects together with a
-  score indicating the relevance of the object to the search query.
-  The list is sorted by this score, descending.
+**Returns:** An object that contains some meta-data and in the "docs"
+  element a list of `InformationElement` objects together with a score
+  indicating the relevance of the object to the search query. The list
+  is sorted by this score, descending.
 
 Here is a quick Python example which performs a text search for the
 word "dime". A [full working example][search_example] can be found in
@@ -318,40 +320,43 @@ the git repository.
 Example of returned JSON:
 
 ```json
-[
-  {
-    "plainTextContent": "Some text content\n",
-    "user": {
-      "id": "5524d8ede4b06e42cc0e0aca",
-      "role": "USER",
-      "username": "testuser"
+{
+  "docs": [
+    {
+      "plainTextContent": "Some text content\n",
+      "user": {
+        "id": "5524d8ede4b06e42cc0e0aca",
+        "role": "USER",
+        "username": "testuser"
+      },
+      "uri": "file:///home/testuser/some_file.txt",
+      "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
+      "mimeType": "text/plain",
+      "timeCreated": 1430142736819,
+      "id": "d8b5b874e4bae5a6f6260e1042281e91c69d305e",
+      "timeModified": 1430142736819,
+      "score": 0.75627613,
+      "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
     },
-    "uri": "file:///home/testuser/some_file.txt",
-    "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
-    "mimeType": "text/plain",
-    "timeCreated": 1430142736819,
-    "id": "d8b5b874e4bae5a6f6260e1042281e91c69d305e",
-    "timeModified": 1430142736819,
-    "score": 0.75627613,
-    "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
-  },
-  {
-    "plainTextContent": "Some other text content",
-    "user": {
-      "id": "5524d8ede4b06e42cc0e0aca",
-      "role": "USER",
-      "username": "testuser"
-    },
-    "uri": "file:///home/testuser/another_file.txt",
-    "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
-    "mimeType": "text/plain",
-    "timeCreated": 1430142737246,
-    "id": "99db4832be27cff6b08a1f91afbf0401cad49d15",
-    "timeModified": 1430142737246,
-    "score": 0.75342464,
-    "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
-  }
-]
+    {
+      "plainTextContent": "Some other text content",
+      "user": {
+        "id": "5524d8ede4b06e42cc0e0aca",
+        "role": "USER",
+        "username": "testuser"
+      },
+      "uri": "file:///home/testuser/another_file.txt",
+      "type": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#TextDocument",
+      "mimeType": "text/plain",
+      "timeCreated": 1430142737246,
+      "id": "99db4832be27cff6b08a1f91afbf0401cad49d15",
+      "timeModified": 1430142737246,
+      "score": 0.75342464,
+      "isStoredAs": "http://www.semanticdesktop.org/ontologies/nfo#FileDataObject"
+    }
+  ],
+  "numFound": 2
+}
 ```
 
 ### Event search
