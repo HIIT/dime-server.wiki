@@ -233,6 +233,7 @@ implemented yet.)
 
 * `actor`, `origin`, `type`: exact text matching, e.g. `actor=Firefox`
 * `tag`: exact tag matching (just one tag needs to match)
+* `includePlainTextContent`: set to 'true' if you wish to include the `plainTextContent` of the InformationElements linked to the Events (these are normally removed to reduce verbosity)
 
 **Authentication:** required
 
