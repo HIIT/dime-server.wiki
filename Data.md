@@ -112,8 +112,8 @@ document as relevant.
 - `targettedResource`: the InformationElement object that is targetted
   by this event.
 
-- `relatedEvent`: a related event, e.g the SearchEvent that introduced
-  the document that we are giving feedback to. _(NOT WORKING AT THE MOMENT) _
+- `relatedEvent`: *[NOT WORKING AT THE MOMENT]* a related event, e.g the SearchEvent that introduced
+  the document that we are giving feedback to.
 
 - `value`: the feedback value, e.g. the relevance of the document.
 
