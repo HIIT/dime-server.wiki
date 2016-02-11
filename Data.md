@@ -78,7 +78,13 @@ All events have these fields:
   This is a *highly recommended*.
 
 - `start`: time stamp when the event was started. This is a *highly
-  recommended field*.
+  recommended field*. The [time stamp is interpreted by the Jackson JSON parser](http://wiki.fasterxml.com/JacksonFAQDateHandling) which accepts for example the following formats:
+
+  * `yyyy-MM-dd'T'HH:mm:ss.SSSZ`
+  * `yyyy-MM-dd'T'HH:mm:ss.SSS'Z`
+  * `EEE, dd MMM yyyy HH:mm:ss zzz`
+  * `yyyy-MM-dd`
+  * Epoch timestamp, i.e. the number of milliseconds since January 1st, 1970, UTC. This is the output format of DiMe as well.
 
 - `end`: time stamp when the event ended - DiMe can fill this if
   duration was supplied.
