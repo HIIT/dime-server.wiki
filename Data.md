@@ -113,7 +113,7 @@ document as relevant.
   by this event.
 
 - `relatedEvent`: a related event, e.g the SearchEvent that introduced
-  the document that we are giving feedback to.
+  the document that we are giving feedback to. _(NOT WORKING AT THE MOMENT) _
 
 - `value`: the feedback value, e.g. the relevance of the document.
 
