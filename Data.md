@@ -25,8 +25,7 @@ common use case.
 
 The DiMe data model is implemented as a set of Java classes in the
 source directory: [`src/main/java/fi/hiit/dime/data`][dime-data]. You
-can also view the class hierarchy from the [JavaDoc page][javadoc]
-(requires a HIIT username that is member of the reknow group).
+can also view the class hierarchy from the [JavaDoc page][javadoc].
 
 If you need to add new data objects for your logger or application 
 please read the page on 
