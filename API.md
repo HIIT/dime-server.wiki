@@ -228,11 +228,14 @@ Get multiple events based on simple filtering.
 
 **Parameters:**
 
-Optional parameters for filtering: (Time-based filtering hasn't been
-implemented yet.)
+Optional parameters for filtering:
 
-* `actor`, `origin`, `type`: exact text matching, e.g. `actor=Firefox`
+* `appid`: exact text matching for `appId`
+* `elemid`: the numeric id of the related information element
+* `actor`, `origin`, `type`, `query`: exact text matching, e.g. `actor=Firefox`
 * `tag`: exact tag matching (just one tag needs to match)
+* `after`: matches events occurring after this time stamp, [the time stamp format](https://github.com/HIIT/dime-server/wiki/Data#common-fields-1) is the same as for the `start` and `end` properties of the Data objects
+* `before`: matches events occurring before this time stamp (can be combined with `after` to get a time interval)
 * `includePlainTextContent`: set to 'true' if you wish to include the `plainTextContent` of the InformationElements linked to the Events (these are normally removed to reduce verbosity)
 
 **Authentication:** required
