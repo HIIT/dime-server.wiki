@@ -42,3 +42,9 @@ You can make DiMe server show more verbose output, which can help in
 debugging:
 
     logging.level.fi.hiit.dime = DEBUG
+
+## CORS support
+
+For example when developing a JavaScript application you may want to temporarily allow CORS access to that domain:
+
+    dime.corsAllowOrigin=http://localhost:3001
