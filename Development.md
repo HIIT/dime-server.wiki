@@ -30,7 +30,7 @@ Various bits and pieces of "documentation". Most documentation should be here in
 Various helper scripts and simple examples (in Python) on how to use the DiMe API.
 
 ## `loggers/`
-Various external loggers.
+Various external loggers. These have been moved to a separate git repository https://github.com/HIIT/dime-loggers .
 
 ## `src/main/resources`
 
