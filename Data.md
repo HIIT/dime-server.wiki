@@ -122,6 +122,18 @@ document as relevant.
 
 - `value`: the feedback value, e.g. the relevance of the document.
 
+## BookmarkEvent
+
+An event representing adding or removing a bookmark by the user, 
+e.g. bookmarking a document for reading it later.  
+
+- `targettedResource`: the InformationElement object that is targetted
+  by this event.
+
+- `relatedEvent`: *[NOT WORKING AT THE MOMENT]* a related event, e.g the SearchEvent that introduced
+  the document that we are giving feedback to.
+
+- `add`: whether the bookmark was added or removed.
 
 # Information elements
 
