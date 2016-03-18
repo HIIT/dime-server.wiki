@@ -258,6 +258,12 @@ Get a single information element based on the DiMe id.
 
 **Method:** GET
 
+**Parameters:**
+
+Optional parameters:
+
+* `keywords`: set to "tfidf", "tf", "idf" or "df" in order to include indexing terms (as tfidf, term frequency, inverse document frequency or document frequency)
+
 **Authentication:** required
 
 **Returns:** The `InformationElement` object with the corresponding id.
@@ -437,7 +443,7 @@ removed. (It can be fetched separately by id.)
 Optional parameters:
 
 * `limit`: limit the number of results
-* `includeTerms`: set to "true" in order to include indexing terms
+* `includeTerms`: set to "tfidf", "tf", "idf" or "df" in order to include indexing terms with each result (as tfidf, term frequency, inverse document frequency or document frequency)
 
 **Authentication:** required
 
