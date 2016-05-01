@@ -312,7 +312,7 @@ The `Tag` object POSTed is defined by the [`Tag` java class](http://www.hiit.fi/
 {
     text: "mytag",
     auto: true,
-    date: "2016-03-16T21:22:13.000Z"
+    time: "2016-03-16T21:22:13.000Z"
 }
 ```
 
