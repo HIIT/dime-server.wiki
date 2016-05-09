@@ -21,5 +21,6 @@ Update
 Create, remove, forget, account pw
 
 # Status API
-
+DiMe event count
+DiMe document count
 DiMe status, active loggers, API activity (log)
