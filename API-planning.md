@@ -8,6 +8,10 @@ GET `api/profile/{ID}`
 POST `api/profile/{ID}`  
 DELETE `api/profile/{ID}`  
 
+# Model API
+
+register model (register name, get ID?)
+
 # Tag API
 
 Update
