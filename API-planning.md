@@ -40,7 +40,28 @@ register model (register name, get ID?)
 
 # Tag API
 
-Update
+Get list of n most common tags.
+
+`GET /api/tag/most_common`
+
+```javascript
+[{
+  id: 38093,
+  name: "reknow",
+  eventsCount: 30,
+  elementsCount: 28,
+  actors: ["KEA 1.0", "lucene"],
+},
+]
+```
+
+Get events for tag with given id
+
+`GET /api/tag/events/38093`  
+`GET /api/tag/informationelements/38093`
+
+
+
 
 # Account API
 
