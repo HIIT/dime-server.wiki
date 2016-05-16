@@ -320,7 +320,7 @@ The `Tag` object POSTed is defined by the [`Tag` java class](http://www.hiit.fi/
 
 Add a list of tags (POSTed object) to the information element or event with the specified id.
 
-**Endpoint:** `/data/informationelement/{id}/addtags` OR  OR `/data/event/{id}/addtags`
+**Endpoint:** `/data/informationelement/{id}/addtags` OR  `/data/event/{id}/addtags`
 
 **Method:** POST
 
