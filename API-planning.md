@@ -4,6 +4,13 @@ In the long run DiMe should perhaps follow [Principles of good RESTful API Desig
 
 Also API versioning should be introduced at some point, e.g. `/api/v1`, `/api/v2` and so on.
 
+# General stuff
+
+These are DiMe-specific things, not user account specific, and thus do not require authentication.
+
+`GET /api/ping`  
+`GET /api/dime_id`
+
 # Profile API
 
 `POST api/profile`  (adding new profile, profile name response: profile ID)  
@@ -51,6 +58,7 @@ Get list of n most common tags.
   eventsCount: 30,
   elementsCount: 28,
   actors: ["KEA 1.0", "lucene"],
+  lastAdded: timestamp,
 },
 ]
 ```
