@@ -73,7 +73,15 @@ Get events for tag with given id
 
 # Account API
 
-Create, remove, forget, account pw
+`POST /api/account/register`
+supplied parameters: username, password
+
+`POST /api/account/remove`
+supplied parameters: username
+
+`POST /api/account/recover`
+supplied parameters: email
+Also, backwards compatibility is an issue, since people have not supplied emails earlier
 
 # Status API
 DiMe event count
