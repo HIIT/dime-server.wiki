@@ -19,7 +19,7 @@ Also API versioning should be introduced at some point, e.g. `/api/v1`, `/api/v2
 {
   name: “Kai’s formula profile”,
   search_keywords: [“x”, “y”, ],
-  tags: [{ id: tag_id_x}, {id: tag_id_y}],	
+  tags: ["tag1", "tag2"],	
 }
 ```
 
@@ -30,7 +30,7 @@ DiMe response:
   id: 83724, 
   name: “Kai’s formula profile”,
   search_keywords: [“x”, “y”, ],
-  tags: [{ id: tag_id_x}, {id: tag_id_y}],	
+  tags: ["tag1", "tag2"],	
 }
 ```
 
