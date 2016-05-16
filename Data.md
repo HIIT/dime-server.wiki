@@ -224,6 +224,10 @@ are explained below in the comments.
 }
 ```
 
+## WebDocument
+
+Extended version of `Document` for describing web pages extracted by the browser extension.
+
 [dime-data]: https://github.com/HIIT/dime-server/tree/master/src/main/java/fi/hiit/dime/data
 [javadoc]: http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.html
 
