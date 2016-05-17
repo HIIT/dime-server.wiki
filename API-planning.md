@@ -76,7 +76,7 @@ Get events for tag with given id
 `POST /api/accounts/`
 supplied parameters: username, password, email(optional?)
 
-```
+```{r, engine='bash', count_lines}
 curl -X POST \
   -H "Content-Type: application/json" \
   -d '{"username":"testuser","password":"testuser123","email":"testuser@mail.com"}' \
