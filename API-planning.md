@@ -73,24 +73,54 @@ Get events for tag with given id
 
 # Account API
 
-`POST /api/accounts/`
-supplied parameters: username, password, email(optional?)
-
+### Create Account
+`POST /api/accounts`
+##### Posted JSON Object
+```json
+{
+  "username":"testuser",
+  "password":"testuser123",
+  "email":"testuser@mail.com"
+}
+```
+##### curl
 ```{r, engine='bash', count_lines}
 curl -X POST \
   -H "Content-Type: application/json" \
   -d '{"username":"testuser","password":"testuser123","email":"testuser@mail.com"}' \
-  http://<SERVER_HOST>/api/accounts/
+  http://<SERVER_HOST>/api/accounts
 ```
-HTTP response headers:
-* Status: 201 Created
-* Location: http://<SERVER_HOST>/api/accounts/<user_id>
-
-HTTP response body:
+##### HTTP response headers:
+```
+Status: 201 Created
+Location: http://<SERVER_HOST>/api/accounts/<account_id>
+```
+##### HTTP response body:
 ```json
 {
   "timeCreated": 1430142736819,
-  "userId": <user_id>
+  "accountId": 1
+}
+```
+
+### Update an account
+`PUT /api/accounts/<account_id>`
+#### curl
+```{r, engine='bash', count_lines}
+curl -X PUT \
+  -u username:password \
+  -H "Content-Type: application/json" \
+  -d '{"password":"newpassword"}' \
+  https://<SERVER_HOST>/1/accounts/<account_id>
+```
+##### HTTP response headers:
+```
+Status: [200](https://httpstatuses.com/200)
+```
+##### HTTP response body:
+```json
+{
+  "updatedAt": 1430142736819
 }
 ```
 
