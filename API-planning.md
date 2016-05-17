@@ -111,11 +111,11 @@ curl -X PUT \
   -u username:password \
   -H "Content-Type: application/json" \
   -d '{"password":"newpassword"}' \
-  https://<SERVER_HOST>/1/accounts/<account_id>
+  https://<SERVER_HOST>/api/accounts/<account_id>
 ```
 ##### HTTP response headers:
 ```
-Status: [200](https://httpstatuses.com/200)
+Status: 200 (OK)
 ```
 ##### HTTP response body:
 ```json
@@ -124,11 +124,40 @@ Status: [200](https://httpstatuses.com/200)
 }
 ```
 
-`POST /api/account/remove`
-supplied parameters: username
+### Delete an account
+`DELETE /api/accounts/<account_id>`
+#### curl
+```{r, engine='bash', count_lines}
+curl -X DELETE \
+  -u username:password \
+  http://<SERVER_HOST>/api/accounts/<account_id>
+```
+##### HTTP response headers:
+```
+Status: 200 (OK)
+```
+##### HTTP response body:
+```json
+{}
+```
 
-`POST /api/account/recover`
-supplied parameters: email
+### Requesting A Password Reset
+`POST /api/requestPasswordReset`
+#### curl
+```{r, engine='bash', count_lines}
+curl -X POST \
+  -u username:password \
+  -d '{"email":"testuser@mail.com"}' \
+  http://<SERVER_HOST>/api/requestPasswordReset
+```
+##### HTTP response headers:
+```
+Status: 200 (OK)
+```
+##### HTTP response body:
+```json
+{}
+```
 Also, backwards compatibility is an issue, since people have not supplied emails earlier
 
 # Status API
