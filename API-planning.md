@@ -80,12 +80,19 @@ supplied parameters: username, password, email(optional?)
 curl -X POST \
   -H "Content-Type: application/json" \
   -d '{"username":"testuser","password":"testuser123","email":"testuser@mail.com"}' \
-  http://<>/api/accounts/
+  http://<SERVER_HOST>/api/accounts/
 ```
-response:
+HTTP response headers:
+* Status: 201 Created
+* Location: http://<SERVER_HOST>/api/accounts/<user_id>
 
-Status: 201 Created
-Location: https://<>/api/accounts/<user_id>
+HTTP response body:
+```json
+{
+  "timeCreated": 1430142736819,
+  "userId": <user_id>
+}
+```
 
 `POST /api/account/remove`
 supplied parameters: username
