@@ -73,8 +73,19 @@ Get events for tag with given id
 
 # Account API
 
-`POST /api/account/register`
-supplied parameters: username, password
+`POST /api/accounts/`
+supplied parameters: username, password, email(optional?)
+
+```
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"username":"testuser","password":"testuser123","email":"testuser@mail.com"}' \
+  http://<>/api/accounts/
+```
+response:
+
+Status: 201 Created
+Location: https://<>/api/accounts/<user_id>
 
 `POST /api/account/remove`
 supplied parameters: username
