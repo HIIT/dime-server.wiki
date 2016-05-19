@@ -226,7 +226,57 @@ are explained below in the comments.
 
 ## WebDocument
 
-Extended version of `Document` for describing web pages extracted by the browser extension.
+An example of a `DesktopEvent` made by the DiMe browser extension with its corresponding
+`WebDocument`, which is an extended version of `Document` for describing information on webpages extracted by the extension.
+
+```JSON
+{
+    // this corresponds to the Java event class
+    "@type": "DesktopEvent",
+    // the program that produced the event, here the web browser
+    "actor": "DiMe browser extension",   
+	// time stamp when the event was started
+	"start": "2015-08-11T12:56:53Z", 
+	// type using the Semantic Desktop ontology
+	"type": 'http://www.semanticdesktop.org/ontologies/2010/01/25/nuao/#UsageEvent',
+	"targettedResource": {
+	    "@type": "WebDocument",
+	    // title of the Web page
+	    "title": "Join, or Die - Wikipedia, the free encyclopedia", 
+		// type using the Semantic Desktop ontology
+		"isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
+		// the plain text in the webpage
+		"plainTextContent": "From Wikipedia, the free encyclopedia...."
+		mimeType: 'text/html',
+		// the URI of the web page or document
+		"uri": "https://en.wikipedia.org/wiki/Join,_or_Die"
+		type: 'http://www.semanticdesktop.org/ontologies/2007/03/22/nfo/#HtmlDocument',
+		//a list of 8 tags defined by Tag class, the 8 tags are the most frequent terms on the page
+		tags: [{"@type": "Tag", "text": "wikipedia"}, ...],
+		//a list of terms in the webpage, ranked by frequency
+		frequentTerms: ["wikipedia", "hurrican", ...],
+		//abstract/excerpt of the page
+		abstract: ''
+		//a string of plain HTML with class/id/styles removed  
+		HTML: "<p>From Wikipedia, the free encyclopedia</p> ...",
+		//a list of imgages in the page
+		imgURLs: [{'url':'http://.../a.jpg', 'text': 'a pic'},...],
+		//a list of hyperlinks in the page
+		hyperLinks: [{'url': 'http://.../', 'text': 'a link'},...],
+		//a list of Open Graph protocol http://ogp.me/
+		OpenGraphProtocol: {
+            "image": "https://www.facebook.com/images/fb_icon_325x325.png",
+            "url": "https://www.facebook.com/",
+            "site_name": "Facebook",
+            "locale": "en_US"
+        },
+        //a list of HTML meta tags http://www.w3schools.com/tags/tag_meta.asp
+		MetaTags: [{name: 'description', content: 'Free Web tutorials'}],
+    },
+}
+```
+
+
 
 [dime-data]: https://github.com/HIIT/dime-server/tree/master/src/main/java/fi/hiit/dime/data
 [javadoc]: http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.html
