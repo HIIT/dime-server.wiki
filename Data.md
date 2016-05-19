@@ -229,7 +229,7 @@ are explained below in the comments.
 An example of a `DesktopEvent` made by the DiMe browser extension with its corresponding
 `WebDocument`, which is an extended version of `Document` for describing information on webpages extracted by the extension.
 
-```JSON
+```javascript
 {
     // this corresponds to the Java event class
     "@type": "DesktopEvent",
