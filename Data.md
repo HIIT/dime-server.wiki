@@ -247,31 +247,31 @@ An example of a `DesktopEvent` made by the DiMe browser extension with its corre
 		"isStoredAs": "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#RemoteDataObject",
 		// the plain text in the webpage
 		"plainTextContent": "From Wikipedia, the free encyclopedia...."
-		mimeType: 'text/html',
+		"mimeType": "text/html",
 		// the URI of the web page or document
 		"uri": "https://en.wikipedia.org/wiki/Join,_or_Die"
-		type: 'http://www.semanticdesktop.org/ontologies/2007/03/22/nfo/#HtmlDocument',
+		"type": 'http://www.semanticdesktop.org/ontologies/2007/03/22/nfo/#HtmlDocument',
 		//a list of 8 tags defined by Tag class, the 8 tags are the most frequent terms on the page
-		tags: [{"@type": "Tag", "text": "wikipedia"}, ...],
+		"tags": [{"@type": "Tag", "text": "wikipedia"}, ...],
 		//a list of terms in the webpage, ranked by frequency
-		frequentTerms: ["wikipedia", "hurrican", ...],
+		"frequentTerms": ["wikipedia", "hurrican", ...],
 		//abstract/excerpt of the page
-		abstract: ''
+		"abstract": ''
 		//a string of plain HTML with class/id/styles removed  
-		HTML: "<p>From Wikipedia, the free encyclopedia</p> ...",
+		"HTML": "<p>From Wikipedia, the free encyclopedia</p> ...",
 		//a list of imgages in the page
-		imgURLs: [{'url':'http://.../a.jpg', 'text': 'a pic'},...],
+		"imgURLs": [{'url':'http://.../a.jpg', 'text': 'a pic'},...],
 		//a list of hyperlinks in the page
-		hyperLinks: [{'url': 'http://.../', 'text': 'a link'},...],
+		"hyperLinks": [{'url': 'http://.../', 'text': 'a link'},...],
 		//a list of Open Graph protocol http://ogp.me/
-		OpenGraphProtocol: {
+		"OpenGraphProtocol": {
             "image": "https://www.facebook.com/images/fb_icon_325x325.png",
             "url": "https://www.facebook.com/",
             "site_name": "Facebook",
             "locale": "en_US"
         },
         //a list of HTML meta tags http://www.w3schools.com/tags/tag_meta.asp
-		MetaTags: [{name: 'description', content: 'Free Web tutorials'}],
+		"MetaTags": [{name: 'description', content: 'Free Web tutorials'}],
     },
 }
 ```
