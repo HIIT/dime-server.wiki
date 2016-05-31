@@ -18,4 +18,4 @@ This is documentation for DiMe server.
 
 # Loggers
 
-Check the [dime-loggers github repository](https://github.com/HIIT/dime-loggers/wiki).
+Check the [dime-loggers github repository](https://github.com/HIIT/dime-loggers/wiki) (private HIIT-internal repository).
