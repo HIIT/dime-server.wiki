@@ -80,5 +80,7 @@ After running `make updateSchema` these lines have been added to the end of the 
 ```
 This XML change should be commited to the git repository together with the corresponding Java file change.
 
+Finally, remember to actually apply the new schema to your existing database (otherwise, later schema updates will be confused...).  You can apply them e.g. by running DiMe, or running the tests by `make test`.
+
 [dime-data]: https://github.com/HIIT/dime-server/tree/master/src/main/java/fi/hiit/dime/data
 [javadoc]: http://www.hiit.fi/g/reknow/javadoc/dime-server/fi/hiit/dime/data/package-tree.html
