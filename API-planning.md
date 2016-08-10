@@ -41,6 +41,74 @@ DiMe response:
 }
 ```
 
+```javascript
+/profile/:id/addevent
+{
+    "event": {
+        "@type": "SearchEvent",
+        "id": 728,
+    },
+    "weight": 0.5,
+    "actor": "FooAlgorithm",
+}
+```
+```javascript
+/profile/:id/addevents
+[...]
+
+/profile/:id/addinformationelement
+{
+    "informationelement": {},
+    "weight": 0.5,
+    "actor": "FooAlgorithm",
+}
+```
+
+Access profile:
+
+```javascript
+{
+  name: "Kai's formula profile",
+  search_keywords: ["x", "y" ],
+  tags: ["tag1", "tag2"],
+  validated_events: [
+    {
+      "event": { ...
+      }
+      "weight": 1.0,
+      "actor": "FooAlgorithm",
+      "validated": true,
+    },
+    {
+     ...
+    }
+  ]
+      
+  suggested_events: [
+    {
+      "event": { ...
+      }
+      "weight": 0.5,
+      "actor": "FooAlgorithm",
+      "validated": false,
+    }
+  ]
+} 
+```
+
+on validation: keep event in suggested_events, set validated=true, add new event to validated_events
+
+```javascript
+/profile/:id/validate_event
+{
+      "event": { ...
+      }
+      "weight": 0.5,
+      "interface": "My DiMe UI",
+    }
+}
+```
+
 # Model API
 
 register model (register name, get ID?)
